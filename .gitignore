@@ -39,6 +39,7 @@ ut3-cloud-dashboard/config.js
 
 # Datos locales de herramientas de IA
 .atl/
+*.atl
 .gemini/
 .claude/
 .cursor/

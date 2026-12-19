@@ -4,6 +4,9 @@ Aplicación web para **Quesería Artesanal Montes de Zamora S.L.** que recoge la
 
 ![Arquitectura por capas UT3: Mist, Edge, Fog y Cloud](../assets/diagrams/07-arquitectura-capas-ut3.svg)
 
+**Canvas interactivo:**
+En Canva tienes el diagrama completo del proyecto: https://canva.link/71cq3xnux3q99mo. El lienzo muestra cada capa (Mist, Edge, Fog, Cloud) y cómo se conectan con los sensores y la nube.
+
 [Abrir diagrama interactivo de arquitectura (Archify)](../assets/diagrams/09-arquitectura-interactiva-ut3.html)
 
 ## Puesta en marcha rápida

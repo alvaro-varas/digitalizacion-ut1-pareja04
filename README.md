@@ -8,11 +8,11 @@
 > curado de **Quesería Artesanal Montes de Zamora S.L.**
 
 <p>
-  <a href="https://varaskentaki.github.io/digitalizacion-ut1-pareja04/">Página del proyecto</a>
+  <a href="https://alvaro-varas.github.io/digitalizacion-ut1-pareja04/">Página del proyecto</a>
   ·
   <a href="https://canva.link/8lub0fvlmt75bd2">Presentación</a>
   ·
-  <a href="https://github.com/VarasKentaki/digitalizacion-ut1-pareja04">Repositorio</a>
+  <a href="https://github.com/alvaro-varas/digitalizacion-ut1-pareja04">Repositorio</a>
 </p>
 
 </div>
@@ -49,9 +49,9 @@ Consulta la documentación de [UT1](ut1-it-ot/README.md),
 
 También puedes ver las versiones publicadas en GitHub Pages:
 
-- [Documentación de UT1 en GitHub Pages](https://varaskentaki.github.io/digitalizacion-ut1-pareja04/#/docs/ut1-it-ot)
-- [Documentación de UT2 en GitHub Pages](https://varaskentaki.github.io/digitalizacion-ut1-pareja04/#/docs/ut2-thd-microbit)
-- [Documentación de UT3 en GitHub Pages](https://varaskentaki.github.io/digitalizacion-ut1-pareja04/#/docs/ut3-cloud-dashboard)
+- [Documentación de UT1 en GitHub Pages](https://alvaro-varas.github.io/digitalizacion-ut1-pareja04/#/docs/ut1-it-ot)
+- [Documentación de UT2 en GitHub Pages](https://alvaro-varas.github.io/digitalizacion-ut1-pareja04/#/docs/ut2-thd-microbit)
+- [Documentación de UT3 en GitHub Pages](https://alvaro-varas.github.io/digitalizacion-ut1-pareja04/#/docs/ut3-cloud-dashboard)
 
 ## UT2 · Control inteligente con micro:bit
 
@@ -78,7 +78,7 @@ Supabase.
 
 ## Diagrama interactivo del repositorio
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/varaskentaki/digitalizacion-ut1-pareja04?utm_source=readme&utm_medium=badge)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/alvaro-varas/digitalizacion-ut1-pareja04?utm_source=readme&utm_medium=badge)
 
 ## Recursos
 
@@ -96,7 +96,7 @@ Supabase.
 
 1. Abre [Microsoft MakeCode para micro:bit](https://makecode.microbit.org/).
 2. Selecciona **Importar** → **Importar URL**.
-3. Introduce `https://github.com/varaskentaki/digitalizacion-ut1-pareja04`.
+3. Introduce `https://github.com/alvaro-varas/digitalizacion-ut1-pareja04`.
 4. Descarga el programa en una BBC micro:bit v2.
 5. Lee la salida con un monitor serie a **115200 baudios** o con el panel de [`ut3-cloud-dashboard/`](ut3-cloud-dashboard/).
 

@@ -3,101 +3,101 @@
   <desc id="desc">Recorrido visual desde la placa BBC Micro:bit v2 por USB al dashboard web y a la tabla telemetria en PostgreSQL</desc>
   <defs>
     <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#243444" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3A2A1C" flood-opacity="0.05"/>
     </filter>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0 10 5 0 10z" fill="#64748B"/>
+      <path d="M0 0 10 5 0 10z" fill="#73604D"/>
     </marker>
   </defs>
 
-  <rect width="1600" height="560" fill="#F7F8FA"/>
-  <text x="56" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#18232E">Del sensor a la base de datos</text>
-  <text x="56" y="98" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" fill="#52606D">Proceso completo: Micro:bit v2 → Dashboard web → API Supabase → PostgreSQL</text>
+  <rect width="1600" height="560" fill="#F2EAD8"/>
+  <text x="56" y="64" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#241A12">Del sensor a la base de datos</text>
+  <text x="56" y="98" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="18" fill="#63503F">Proceso completo: Micro:bit v2 → Dashboard web → API Supabase → PostgreSQL</text>
 
   <!-- Arrows -->
-  <path d="M366 305H436" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M756 305H836" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M1156 305H1236" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M366 305H436" fill="none" stroke="#73604D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M756 305H836" fill="none" stroke="#73604D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M1156 305H1236" fill="none" stroke="#73604D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
 
-  <rect x="352" y="255" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="400" y="274" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">USB JSON</text>
+  <rect x="352" y="255" width="96" height="28" rx="14" fill="#FBF7EE" stroke="#C6B49A" stroke-width="1.5"/>
+  <text x="400" y="274" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#3E2F21">USB JSON</text>
 
-  <rect x="748" y="255" width="104" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="800" y="274" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">HTTPS POST</text>
+  <rect x="748" y="255" width="104" height="28" rx="14" fill="#FBF7EE" stroke="#C6B49A" stroke-width="1.5"/>
+  <text x="800" y="274" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#3E2F21">HTTPS POST</text>
 
-  <rect x="1156" y="255" width="88" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="1200" y="274" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">INSERT</text>
+  <rect x="1156" y="255" width="88" height="28" rx="14" fill="#FBF7EE" stroke="#C6B49A" stroke-width="1.5"/>
+  <text x="1200" y="274" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#3E2F21">INSERT</text>
 
   <!-- 1. Micro:bit v2 -->
   <g filter="url(#shadow)">
-    <rect x="56" y="150" width="310" height="330" rx="22" fill="#FFFFFF" stroke="#2876A5" stroke-width="2"/>
-    <rect x="56" y="150" width="8" height="330" rx="4" fill="#2876A5"/>
+    <rect x="56" y="150" width="310" height="330" rx="8" fill="#FBF7EE" stroke="#3E667A" stroke-width="2"/>
+    <rect x="56" y="150" width="8" height="330" rx="4" fill="#3E667A"/>
   </g>
   <g transform="translate(86 180)">
-    <rect width="60" height="60" rx="15" fill="#2876A5" fill-opacity="0.12"/>
-    <rect x="14" y="16" width="32" height="28" rx="6" stroke="#2876A5" stroke-width="2.2" fill="none"/>
-    <circle cx="23" cy="30" r="2.5" fill="#2876A5"/>
-    <circle cx="37" cy="30" r="2.5" fill="#2876A5"/>
-    <path d="M27 24h6M27 36h6" stroke="#2876A5" stroke-width="2" stroke-linecap="round"/>
+    <rect width="60" height="60" rx="15" fill="#3E667A" fill-opacity="0.12"/>
+    <rect x="14" y="16" width="32" height="28" rx="6" stroke="#3E667A" stroke-width="2.2" fill="none"/>
+    <circle cx="23" cy="30" r="2.5" fill="#3E667A"/>
+    <circle cx="37" cy="30" r="2.5" fill="#3E667A"/>
+    <path d="M27 24h6M27 36h6" stroke="#3E667A" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <text x="162" y="205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#2876A5">1. PLACA</text>
-  <text x="162" y="233" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#18232E">Micro:bit v2</text>
-  <text x="86" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Mide temp, luz y eje Z</text>
-  <text x="86" y="324" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Evalúa alertas en cámara</text>
-  <text x="86" y="358" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Emite JSON cada 2 s</text>
-  <rect x="86" y="392" width="250" height="54" rx="12" fill="#F1F5F9"/>
-  <text x="211" y="425" text-anchor="middle" font-family="Consolas,monospace" font-size="14" fill="#18232E">{"temp":10,"lux":20,...}</text>
+  <text x="162" y="205" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#3E667A">1. PLACA</text>
+  <text x="162" y="233" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#241A12">Micro:bit v2</text>
+  <text x="86" y="290" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Mide temp, luz y eje Z</text>
+  <text x="86" y="324" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Evalúa alertas en cámara</text>
+  <text x="86" y="358" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Emite JSON cada 2 s</text>
+  <rect x="86" y="392" width="250" height="54" rx="12" fill="#E8DEC8"/>
+  <text x="211" y="425" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" fill="#241A12">{"temp":10,"lux":20,...}</text>
 
   <!-- 2. Programa Web -->
   <g filter="url(#shadow)">
-    <rect x="446" y="150" width="310" height="330" rx="22" fill="#FFFFFF" stroke="#7255A6" stroke-width="2"/>
-    <rect x="446" y="150" width="8" height="330" rx="4" fill="#7255A6"/>
+    <rect x="446" y="150" width="310" height="330" rx="8" fill="#FBF7EE" stroke="#7A5A8C" stroke-width="2"/>
+    <rect x="446" y="150" width="8" height="330" rx="4" fill="#7A5A8C"/>
   </g>
   <g transform="translate(476 180)">
-    <rect width="60" height="60" rx="15" fill="#7255A6" fill-opacity="0.12"/>
-    <rect x="12" y="14" width="36" height="28" rx="4" stroke="#7255A6" stroke-width="2.2" fill="none"/>
-    <path d="M18 35l7-8 6 5 9-10" stroke="#7255A6" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect width="60" height="60" rx="15" fill="#7A5A8C" fill-opacity="0.12"/>
+    <rect x="12" y="14" width="36" height="28" rx="4" stroke="#7A5A8C" stroke-width="2.2" fill="none"/>
+    <path d="M18 35l7-8 6 5 9-10" stroke="#7A5A8C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="552" y="205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#7255A6">2. PROGRAMA WEB</text>
-  <text x="552" y="233" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#18232E">Dashboard</text>
-  <text x="476" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Lee USB por Web Serial</text>
-  <text x="476" y="324" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Valida tipos y rangos</text>
-  <text x="476" y="358" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Dibuja gráfica Chart.js</text>
-  <rect x="476" y="392" width="250" height="54" rx="12" fill="#F3EFFA"/>
-  <text x="601" y="425" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#5B3F8C">KPIs + Gráfica en vivo</text>
+  <text x="552" y="205" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#7A5A8C">2. PROGRAMA WEB</text>
+  <text x="552" y="233" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#241A12">Dashboard</text>
+  <text x="476" y="290" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Lee USB por Web Serial</text>
+  <text x="476" y="324" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Valida tipos y rangos</text>
+  <text x="476" y="358" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Dibuja gráfica Chart.js</text>
+  <rect x="476" y="392" width="250" height="54" rx="12" fill="#EFE8F0"/>
+  <text x="601" y="425" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#644675">KPIs + Gráfica en vivo</text>
 
   <!-- 3. Supabase API -->
   <g filter="url(#shadow)">
-    <rect x="846" y="150" width="310" height="330" rx="22" fill="#FFFFFF" stroke="#3B8C68" stroke-width="2"/>
-    <rect x="846" y="150" width="8" height="330" rx="4" fill="#3B8C68"/>
+    <rect x="846" y="150" width="310" height="330" rx="8" fill="#FBF7EE" stroke="#497A5E" stroke-width="2"/>
+    <rect x="846" y="150" width="8" height="330" rx="4" fill="#497A5E"/>
   </g>
   <g transform="translate(876 180)">
-    <rect width="60" height="60" rx="15" fill="#3B8C68" fill-opacity="0.12"/>
-    <path d="M19 39h22a7 7 0 0 0 1-13.9A9.5 9.5 0 0 0 22 23 6.5 6.5 0 0 0 19 39z" stroke="#3B8C68" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+    <rect width="60" height="60" rx="15" fill="#497A5E" fill-opacity="0.12"/>
+    <path d="M19 39h22a7 7 0 0 0 1-13.9A9.5 9.5 0 0 0 22 23 6.5 6.5 0 0 0 19 39z" stroke="#497A5E" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
   </g>
-  <text x="952" y="205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#3B8C68">3. NUBE</text>
-  <text x="952" y="233" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#18232E">Supabase API</text>
-  <text x="876" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Endpoint /rest/v1/telemetria</text>
-  <text x="876" y="324" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Comprueba clave pública</text>
-  <text x="876" y="358" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Aplica políticas RLS</text>
-  <rect x="876" y="392" width="250" height="54" rx="12" fill="#EAF5EF"/>
-  <text x="1001" y="425" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#2A6B4D">Región UE · eu-west-1</text>
+  <text x="952" y="205" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#497A5E">3. NUBE</text>
+  <text x="952" y="233" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#241A12">Supabase API</text>
+  <text x="876" y="290" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Endpoint /rest/v1/telemetria</text>
+  <text x="876" y="324" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Comprueba clave pública</text>
+  <text x="876" y="358" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Aplica políticas RLS</text>
+  <rect x="876" y="392" width="250" height="54" rx="12" fill="#E3EBE3"/>
+  <text x="1001" y="425" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#36634B">Región UE · eu-west-1</text>
 
   <!-- 4. Base de datos -->
   <g filter="url(#shadow)">
-    <rect x="1246" y="150" width="300" height="330" rx="22" fill="#FFFFFF" stroke="#8B5E3C" stroke-width="2"/>
-    <rect x="1246" y="150" width="8" height="330" rx="4" fill="#8B5E3C"/>
+    <rect x="1246" y="150" width="300" height="330" rx="8" fill="#FBF7EE" stroke="#8B4513" stroke-width="2"/>
+    <rect x="1246" y="150" width="8" height="330" rx="4" fill="#8B4513"/>
   </g>
   <g transform="translate(1276 180)">
-    <rect width="60" height="60" rx="15" fill="#8B5E3C" fill-opacity="0.12"/>
-    <ellipse cx="30" cy="20" rx="14" ry="5" stroke="#8B5E3C" stroke-width="2.2" fill="none"/>
-    <path d="M16 20v20c0 2.8 6.3 5 14 5s14-2.2 14-5V20M16 30c0 2.8 6.3 5 14 5s14-2.2 14-5" stroke="#8B5E3C" stroke-width="2.2" fill="none"/>
+    <rect width="60" height="60" rx="15" fill="#8B4513" fill-opacity="0.12"/>
+    <ellipse cx="30" cy="20" rx="14" ry="5" stroke="#8B4513" stroke-width="2.2" fill="none"/>
+    <path d="M16 20v20c0 2.8 6.3 5 14 5s14-2.2 14-5V20M16 30c0 2.8 6.3 5 14 5s14-2.2 14-5" stroke="#8B4513" stroke-width="2.2" fill="none"/>
   </g>
-  <text x="1352" y="205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#8B5E3C">4. BASE DE DATOS</text>
-  <text x="1352" y="233" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#18232E">PostgreSQL</text>
-  <text x="1276" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Tabla public.telemetria</text>
-  <text x="1276" y="324" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Añade id y created_at</text>
-  <text x="1276" y="358" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#52606D">• Histórico consultable</text>
-  <rect x="1276" y="392" width="240" height="54" rx="12" fill="#F7EFE9"/>
-  <text x="1396" y="425" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#6E472B">Histórico de la cámara</text>
+  <text x="1352" y="205" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#8B4513">4. BASE DE DATOS</text>
+  <text x="1352" y="233" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#241A12">PostgreSQL</text>
+  <text x="1276" y="290" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Tabla public.telemetria</text>
+  <text x="1276" y="324" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Añade id y created_at</text>
+  <text x="1276" y="358" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="16" fill="#63503F">• Histórico consultable</text>
+  <rect x="1276" y="392" width="240" height="54" rx="12" fill="#EFE3D6"/>
+  <text x="1396" y="425" text-anchor="middle" font-family="Hanken Grotesk,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#6B3410">Histórico de la cámara</text>
 </svg>

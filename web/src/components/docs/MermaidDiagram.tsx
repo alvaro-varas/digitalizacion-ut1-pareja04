@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { useTheme } from '../../contexts/useTheme'
+import { FragmentLoader } from '../motion'
 
 interface MermaidDiagramProps {
   chart: string
@@ -17,11 +18,47 @@ export default function MermaidDiagram({ chart, onError }: MermaidDiagramProps) 
 
     import('mermaid')
       .then(async ({ default: mermaid }) => {
+        const isDark = theme === 'dracula'
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
-          theme: theme === 'dracula' ? 'dark' : 'neutral',
-          fontFamily: 'var(--font-body)',
+          theme: 'base',
+          fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
+          themeVariables: isDark
+            ? {
+                background: '#22212c',
+                primaryColor: '#2c293a',
+                primaryTextColor: '#f1eef8',
+                primaryBorderColor: '#bd93f9',
+                secondaryColor: '#282536',
+                secondaryTextColor: '#e2dff0',
+                secondaryBorderColor: '#6d5d9e',
+                tertiaryColor: '#1f1d2a',
+                tertiaryTextColor: '#d4cfe6',
+                lineColor: '#9e95b8',
+                textColor: '#f1eef8',
+                clusterBkg: '#262334',
+                clusterBorder: '#4e4866',
+                edgeLabelBackground: '#22212c',
+                fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
+              }
+            : {
+                background: '#f2ead8',
+                primaryColor: '#efe5cf',
+                primaryTextColor: '#2b2016',
+                primaryBorderColor: '#8b4513',
+                secondaryColor: '#e9ddc4',
+                secondaryTextColor: '#3a2c1e',
+                secondaryBorderColor: '#b59d7e',
+                tertiaryColor: '#f7f1e3',
+                tertiaryTextColor: '#3a2c1e',
+                lineColor: '#7a6550',
+                textColor: '#2b2016',
+                clusterBkg: '#ede3cc',
+                clusterBorder: '#c5b396',
+                edgeLabelBackground: '#f2ead8',
+                fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
+              },
         })
         return mermaid.render(`diagram-${componentId}`, chart)
       })
@@ -37,6 +74,8 @@ export default function MermaidDiagram({ chart, onError }: MermaidDiagramProps) 
     }
   }, [chart, componentId, onError, renderKey, theme])
 
-  if (rendered?.key !== renderKey) return <p className="diagram-loading">Renderizando diagrama…</p>
-  return <div className="mermaid-diagram" dangerouslySetInnerHTML={{ __html: rendered.svg }} />
+  if (rendered?.key !== renderKey) {
+    return <FragmentLoader variant="diagram" label="Renderizando diagrama…" />
+  }
+  return <div className="mermaid-diagram cheese-reveal" dangerouslySetInnerHTML={{ __html: rendered.svg }} />
 }

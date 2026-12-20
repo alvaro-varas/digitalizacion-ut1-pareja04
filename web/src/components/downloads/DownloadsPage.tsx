@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useContent } from '../../contexts/useContent'
 import { publicUrl } from '../../services/contentRepository'
 import type { DownloadResource } from '../../types/content'
+import { Reveal } from '../motion'
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -66,39 +67,45 @@ export default function DownloadsPage() {
 
   return (
     <div className="page-content downloads-page">
-      <header className="page-intro">
-        <div>
-          <h1>Recursos del proyecto.</h1>
-          <p>Archivos originales sincronizados desde el repositorio en cada compilación.</p>
-        </div>
-        <Link to="/docs">Consultar documentación</Link>
-      </header>
+      <Reveal immediate>
+        <header className="page-intro">
+          <div>
+            <h1 id="downloads-title">Recursos del proyecto.</h1>
+            <p>Archivos originales sincronizados desde el repositorio en cada compilación.</p>
+          </div>
+          <Link to="/docs">Consultar documentación</Link>
+        </header>
+      </Reveal>
 
-      <div className="downloads-toolbar">
-        <label className="search-field download-search">
-          <Search size={17} aria-hidden="true" />
-          <span className="sr-only">Buscar recursos</span>
-          <input
-            type="search"
-            placeholder="Buscar por nombre, tipo o carpeta…"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
-        <span className="resource-count">{manifest.resources.length} recursos disponibles</span>
-      </div>
+      <Reveal immediate delay={0.06}>
+        <div className="downloads-toolbar">
+          <label className="search-field download-search">
+            <Search size={17} aria-hidden="true" />
+            <span className="sr-only">Buscar recursos</span>
+            <input
+              type="search"
+              placeholder="Buscar por nombre, tipo o carpeta…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <span className="resource-count">{manifest.resources.length} recursos disponibles</span>
+        </div>
+      </Reveal>
 
       {groups.length === 0 && <p className="empty-state">No se encontraron recursos para esa búsqueda.</p>}
       {groups.map(([category, resources]) => (
-        <section className="download-group" key={category}>
-          <header>
-            <h2>{category}</h2>
-            <span>{resources.length} archivos</span>
-          </header>
-          <ul className="download-list">
-            {resources.map((resource) => <ResourceRow key={resource.id} resource={resource} editorUrl={editorUrl} />)}
-          </ul>
-        </section>
+        <Reveal key={category} distance={14}>
+          <section className="download-group">
+            <header>
+              <h2>{category}</h2>
+              <span>{resources.length} archivos</span>
+            </header>
+            <ul className="download-list">
+              {resources.map((resource) => <ResourceRow key={resource.id} resource={resource} editorUrl={editorUrl} />)}
+            </ul>
+          </section>
+        </Reveal>
       ))}
     </div>
   )

@@ -5,6 +5,9 @@ import { useContent } from '../../contexts/useContent'
 import { fetchDocument, getDocumentEntry } from '../../services/contentRepository'
 import type { UnitEntry } from '../../types/content'
 import MarkdownDocument from './MarkdownDocument'
+import { CheeseWheelSelector } from './CheeseWheelSelector'
+import { MouseBuilderBanner } from './MouseBuilderBanner'
+import { FragmentLoader, Reveal, StaggerGroup, StaggerItem } from '../motion'
 
 interface LoadedDocument {
   id: string
@@ -15,22 +18,25 @@ interface LoadedDocument {
 function DocumentCatalog({ entries }: { entries: UnitEntry[] }) {
   return (
     <section className="document-catalog" aria-labelledby="catalog-heading">
-      <h1 id="catalog-heading">Documentación del proyecto.</h1>
+      <h2 id="catalog-heading">Documentación del proyecto.</h2>
       <p className="lead">
         Cada documento se sirve desde su README original y conserva los enlaces a sus fuentes.
       </p>
-      <div className="catalog-grid">
+      <CheeseWheelSelector entries={entries} />
+      <StaggerGroup className="catalog-grid" immediate stagger={0.05}>
         {entries.map((entry) => (
-          <Link className="catalog-entry" key={entry.id} to={`/docs/${entry.id}`}>
-            <span className="catalog-entry__number">{entry.number === 0 ? '00' : `UT${entry.number}`}</span>
-            <span className="catalog-entry__copy">
-              <strong>{entry.title}</strong>
-              <span>{entry.description}</span>
-            </span>
-            <BookOpen size={18} aria-hidden="true" />
-          </Link>
+          <StaggerItem key={entry.id} distance={12}>
+            <Link className="catalog-entry" to={`/docs/${entry.id}`}>
+              <span className="catalog-entry__number">{entry.number === 0 ? '00' : `UT${entry.number}`}</span>
+              <span className="catalog-entry__copy">
+                <strong>{entry.title}</strong>
+                <span>{entry.description}</span>
+              </span>
+              <BookOpen size={18} aria-hidden="true" />
+            </Link>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
     </section>
   )
 }
@@ -106,17 +112,20 @@ export default function DocsPage() {
 
   return (
     <div className="page-content docs-page">
-      <header className="page-intro">
-        <div>
-          <h1>Documentación.</h1>
-        </div>
-        <a href={manifest.repositoryUrl} target="_blank" rel="noreferrer">
-          Ver originales en GitHub <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      </header>
+      <Reveal immediate>
+        <header className="page-intro">
+          <div>
+            <h1 id="docs-title">Documentación.</h1>
+          </div>
+          <a href={manifest.repositoryUrl} target="_blank" rel="noreferrer">
+            Ver originales en GitHub <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        </header>
+      </Reveal>
 
       <div className="docs-workspace">
         <aside className="docs-index">
+          <Reveal immediate delay={0.06}>
           <label className="search-field">
             <Search size={17} aria-hidden="true" />
             <span className="sr-only">Buscar documentos</span>
@@ -143,6 +152,7 @@ export default function DocsPage() {
             ))}
             {visibleEntries.length === 0 && <p className="empty-state">No hay documentos para esa búsqueda.</p>}
           </nav>
+          </Reveal>
         </aside>
 
         <div className="docs-main">
@@ -152,10 +162,13 @@ export default function DocsPage() {
           </nav>
 
           {!activeEntry && <DocumentCatalog entries={visibleEntries} />}
-          {activeEntry && loading && <p className="docs-message">Cargando documento original…</p>}
+          {activeEntry && loading && (
+            <FragmentLoader variant="section" label="Cargando documento original…" />
+          )}
           {activeEntry && error && <p className="docs-error" role="alert">{error}</p>}
           {activeEntry && !loading && !error && markdown && (
-            <>
+            <Reveal key={activeEntry.id} immediate distance={12}>
+              <MouseBuilderBanner documentKey={activeEntry.id} />
               <header className="document-heading">
                 <div>
                   <h1>{activeEntry.title}</h1>
@@ -171,7 +184,7 @@ export default function DocsPage() {
                 </div>
               </header>
               <MarkdownDocument content={markdown} documentPath={activeEntry.readmeUrl.replace(/^content\//, '')} />
-            </>
+            </Reveal>
           )}
         </div>
       </div>

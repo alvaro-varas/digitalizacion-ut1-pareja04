@@ -2,6 +2,7 @@ import { Activity, BookOpen, Boxes, Download, Moon, Sun } from 'lucide-react'
 import type { PropsWithChildren } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useTheme } from '../../contexts/useTheme'
+import { GuideMouse } from '../mascot'
 import { useContent } from '../../contexts/useContent'
 
 function ThemeToggle() {
@@ -70,7 +71,7 @@ export default function SiteShell({ children }: PropsWithChildren) {
             </p>
           </div>
           <nav className="site-footer__links" aria-label="Enlaces del proyecto">
-            <a href={manifest?.repositoryUrl ?? 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04'} target="_blank" rel="noreferrer">
+            <a href={manifest?.repositoryUrl ?? 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04'} target="_blank" rel="noreferrer">
               Repositorio original
             </a>
             <a href="https://makecode.microbit.org/" target="_blank" rel="noreferrer">
@@ -80,6 +81,7 @@ export default function SiteShell({ children }: PropsWithChildren) {
           </nav>
         </div>
       </footer>
+      <GuideMouse />
     </div>
   )
 }

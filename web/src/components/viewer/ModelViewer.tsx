@@ -6,6 +6,7 @@ import { useContent } from '../../contexts/useContent'
 import { useTheme } from '../../contexts/useTheme'
 import { publicUrl } from '../../services/contentRepository'
 import type { DownloadResource } from '../../types/content'
+import { FragmentLoader, Reveal } from '../motion'
 
 interface ModelStatus {
   id: string
@@ -94,7 +95,6 @@ export default function ModelViewer() {
 
         const canvasColor = getThemeColor('--color-paper-2')
         const accentColor = getThemeColor('--color-accent')
-        const inkColor = getThemeColor('--color-ink')
 
         scene = new THREE.Scene()
         scene.background = new THREE.Color(canvasColor)
@@ -107,11 +107,11 @@ export default function ModelViewer() {
         renderer.domElement.setAttribute('aria-hidden', 'true')
         frame.prepend(renderer.domElement)
 
-        scene.add(new THREE.HemisphereLight(accentColor, inkColor, 2.2))
-        const keyLight = new THREE.DirectionalLight(accentColor, 2.4)
+        scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a7968, 2.0))
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2)
         keyLight.position.set(4, 7, 5)
         scene.add(keyLight)
-        const fillLight = new THREE.DirectionalLight(inkColor, 1.1)
+        const fillLight = new THREE.DirectionalLight(0xe2e8f0, 1.4)
         fillLight.position.set(-5, -2, 3)
         scene.add(fillLight)
 
@@ -152,8 +152,8 @@ export default function ModelViewer() {
 
         material = new THREE.MeshStandardMaterial({
           color: new THREE.Color(accentColor),
-          metalness: 0.14,
-          roughness: 0.66,
+          metalness: 0.12,
+          roughness: 0.48,
         })
         mesh = new THREE.Mesh(geometry, material)
         geometry.center()
@@ -222,7 +222,9 @@ export default function ModelViewer() {
   if (!selectedModel) {
     return (
       <div className="page-content lab-page">
-        <header className="page-intro"><div><h1>Modelos originales.</h1></div></header>
+        <Reveal immediate>
+          <header className="page-intro"><div><h1 id="lab-title">Modelos originales.</h1></div></header>
+        </Reveal>
         <p className="empty-state">No se han encontrado modelos STL en los recursos sincronizados.</p>
       </div>
     )
@@ -230,71 +232,83 @@ export default function ModelViewer() {
 
   return (
     <div className="page-content lab-page">
-      <header className="page-intro">
-        <div>
-          <h1>Modelos originales.</h1>
-          <p>Inspección individual de los STL. No se presenta un ensamblado no verificado.</p>
-        </div>
-        <span className="model-count">{models.length} archivos STL</span>
-      </header>
+      <Reveal immediate>
+        <header className="page-intro">
+          <div>
+            <h1 id="lab-title">Modelos originales.</h1>
+            <p>Inspección individual de los STL. No se presenta un ensamblado no verificado.</p>
+          </div>
+          <span className="model-count">{models.length} archivos STL</span>
+        </header>
+      </Reveal>
 
       <>
-          <div className="lab-controls">
-            <label className="model-picker">
-              <span>Modelo</span>
-              <select value={selectedModel.id} onChange={(event) => setSelectedId(event.target.value)}>
-                {models.map((model) => <option key={model.id} value={model.id}>{displayModelName(model)}</option>)}
-              </select>
-            </label>
-            <div className="viewer-toolbar" aria-label="Controles del visor">
-              <button className="viewer-button" type="button" onClick={() => zoomRef.current?.(1)} aria-label="Acercar">
-                <ZoomIn size={18} aria-hidden="true" />
-              </button>
-              <button className="viewer-button" type="button" onClick={() => zoomRef.current?.(-1)} aria-label="Alejar">
-                <ZoomOut size={18} aria-hidden="true" />
-              </button>
-              <button className="viewer-button" type="button" onClick={() => resetRef.current?.()} aria-label="Restablecer vista">
-                <RotateCcw size={17} aria-hidden="true" />
-              </button>
-              <a className="viewer-button" href={publicUrl(selectedModel.path)} download={selectedModel.name} aria-label="Descargar STL">
-                <Download size={17} aria-hidden="true" />
-              </a>
+          <Reveal immediate delay={0.06}>
+            <div className="lab-controls">
+              <label className="model-picker">
+                <span>Modelo</span>
+                <select value={selectedModel.id} onChange={(event) => setSelectedId(event.target.value)}>
+                  {models.map((model) => <option key={model.id} value={model.id}>{displayModelName(model)}</option>)}
+                </select>
+              </label>
+              <div className="viewer-toolbar" aria-label="Controles del visor">
+                <button className="viewer-button" type="button" onClick={() => zoomRef.current?.(1)} aria-label="Acercar">
+                  <ZoomIn size={18} aria-hidden="true" />
+                </button>
+                <button className="viewer-button" type="button" onClick={() => zoomRef.current?.(-1)} aria-label="Alejar">
+                  <ZoomOut size={18} aria-hidden="true" />
+                </button>
+                <button className="viewer-button" type="button" onClick={() => resetRef.current?.()} aria-label="Restablecer vista">
+                  <RotateCcw size={17} aria-hidden="true" />
+                </button>
+                <a className="viewer-button" href={publicUrl(selectedModel.path)} download={selectedModel.name} aria-label="Descargar STL">
+                  <Download size={17} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div
-            className="viewer-frame"
-            ref={frameRef}
-            role="img"
-            aria-label={`Visor 3D de ${selectedModel.name}. Usa el ratón para rotar, desplazar y acercar.`}
-          >
-            {status.state !== 'ready' && (
+          <div className="viewer-stage">
+            <div
+              className="viewer-frame"
+              ref={frameRef}
+              role="img"
+              aria-label={`Visor 3D de ${selectedModel.name}. Usa el ratón para rotar, desplazar y acercar.`}
+            />
+            {status.state === 'loading' && (
+              <div className="viewer-overlay viewer-overlay--loading">
+                <FragmentLoader variant="viewer" label={status.message} />
+              </div>
+            )}
+            {status.state !== 'ready' && status.state !== 'loading' && (
               <div className={`viewer-overlay viewer-overlay--${status.state}`} role={status.state === 'error' ? 'alert' : 'status'}>
                 <p>{status.message}</p>
               </div>
             )}
           </div>
 
-          <div className="model-details">
-            <div>
-              <h2>{displayModelName(selectedModel)}</h2>
-              <p>
-                Archivo {selectedModel.name}. Orientación y escala según el STL original.
-              </p>
+          <Reveal delay={0.08}>
+            <div className="model-details">
+              <div>
+                <h2>{displayModelName(selectedModel)}</h2>
+                <p>
+                  Archivo {selectedModel.name}. Orientación y escala según el STL original.
+                </p>
+              </div>
+              {selectedModel.model && (
+                <dl className="model-dimensions">
+                  <div><dt>Ancho X</dt><dd>{formatDimension(selectedModel.model.dimensions[0])}</dd></div>
+                  <div><dt>Profundidad Y</dt><dd>{formatDimension(selectedModel.model.dimensions[1])}</dd></div>
+                  <div><dt>Altura Z</dt><dd>{formatDimension(selectedModel.model.dimensions[2])}</dd></div>
+                  <div><dt>Triángulos</dt><dd>{selectedModel.model.triangles.toLocaleString('es-ES')}</dd></div>
+                </dl>
+              )}
             </div>
-            {selectedModel.model && (
-              <dl className="model-dimensions">
-                <div><dt>Ancho X</dt><dd>{formatDimension(selectedModel.model.dimensions[0])}</dd></div>
-                <div><dt>Profundidad Y</dt><dd>{formatDimension(selectedModel.model.dimensions[1])}</dd></div>
-                <div><dt>Altura Z</dt><dd>{formatDimension(selectedModel.model.dimensions[2])}</dd></div>
-                <div><dt>Triángulos</dt><dd>{selectedModel.model.triangles.toLocaleString('es-ES')}</dd></div>
-              </dl>
-            )}
-          </div>
-          <p className="note-line">
-            Arrastra para rotar; usa la rueda para acercar o alejar y el botón secundario para desplazar.
-            Las dimensiones se expresan en las unidades nativas del STL; no se aplica conversión ni transformación de ensamblado.
-          </p>
+            <p className="note-line">
+              Arrastra para rotar; usa la rueda para acercar o alejar y el botón secundario para desplazar.
+              Las dimensiones se expresan en las unidades nativas del STL; no se aplica conversión ni transformación de ensamblado.
+            </p>
+          </Reveal>
       </>
     </div>
   )

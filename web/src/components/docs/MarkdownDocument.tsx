@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { MouseEvent } from 'react'
 import { ExternalLink, Maximize2, X } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
@@ -59,11 +60,16 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
 
   useEffect(() => {
     if (!lightboxImage) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLightboxImage(null)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [lightboxImage])
   const headings = useMemo(() => extractHeadings(content), [content])
   const documentUrl = useMemo(
@@ -212,26 +218,31 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
           Documento sincronizado
         </a>
       </aside>
-      {lightboxImage ? (
-        <div
-          className="doc-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxImage.alt || 'Vista ampliada del diagrama'}
-          onClick={() => setLightboxImage(null)}
-        >
-          <div className="doc-lightbox__inner" onClick={(event) => event.stopPropagation()}>
-            <button
-              type="button"
-              className="doc-lightbox__close"
+      {lightboxImage
+        ? createPortal(
+            <div
+              className="doc-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightboxImage.alt || 'Vista ampliada del diagrama'}
               onClick={() => setLightboxImage(null)}
             >
-              <X size={16} aria-hidden="true" /> Cerrar
-            </button>
-            <img src={lightboxImage.src} alt={lightboxImage.alt} />
-          </div>
-        </div>
-      ) : null}
+              <div className="doc-lightbox__inner" onClick={(event) => event.stopPropagation()}>
+                <div className="doc-lightbox__bar">
+                  <button
+                    type="button"
+                    className="doc-lightbox__close"
+                    onClick={() => setLightboxImage(null)}
+                  >
+                    <X size={16} aria-hidden="true" /> Cerrar
+                  </button>
+                </div>
+                <img src={lightboxImage.src} alt={lightboxImage.alt} />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }

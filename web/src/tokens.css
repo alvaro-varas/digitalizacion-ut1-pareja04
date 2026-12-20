@@ -20,6 +20,8 @@
   --font-outlier: "Grenze", ui-serif, Georgia, serif;
   --radius-card: 2px; --radius-pill: 2px; --rule-hair: 1px; --rule-double: 4px; --shadow-card: none;
   --tracking-display: -0.01em; --display-weight: 600; --fibre: 0.5;
+  --leading-tight: 1.15; --leading-body: 1.62; --leading-prose: 1.75; --leading-code: 1.6;
+  --weight-body: 400; --weight-medium: 500; --weight-semibold: 600;
 }
 
 :root[data-theme='dracula'] {

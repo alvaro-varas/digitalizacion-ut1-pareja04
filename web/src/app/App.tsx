@@ -1,9 +1,11 @@
-import { lazy, Suspense } from 'react'
-import { HashRouter, Link, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { MotionConfig } from 'motion/react'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ContentProvider } from '../contexts/ContentContext'
 import { ThemeProvider } from '../contexts/ThemeContext'
 import { useContent } from '../contexts/useContent'
 import SiteShell from '../components/layout/SiteShell'
+import { FragmentLoader } from '../components/motion'
 
 const DocsPage = lazy(() => import('../components/docs/DocsPage'))
 const DownloadsPage = lazy(() => import('../components/downloads/DownloadsPage'))
@@ -13,7 +15,13 @@ const MonitorPage = lazy(() => import('../components/monitor/MonitorPage'))
 
 function ContentUnavailable() {
   const { loading, error } = useContent()
-  if (loading) return <p className="page-content docs-message">Preparando el índice del proyecto…</p>
+  if (loading) {
+    return (
+      <div className="page-content docs-message">
+        <FragmentLoader variant="section" label="Preparando el índice del proyecto…" />
+      </div>
+    )
+  }
   return (
     <div className="page-content docs-message" role="alert">
       <h1>No se pudo abrir el contenido.</h1>
@@ -23,11 +31,53 @@ function ContentUnavailable() {
   )
 }
 
+const ROUTE_TITLE_IDS: Record<string, string> = {
+  '/': 'home-title',
+  '/docs': 'docs-title',
+  '/downloads': 'downloads-title',
+  '/lab': 'lab-title',
+  '/monitor': 'monitor-title',
+}
+
+function ScrollManager() {
+  const { pathname } = useLocation()
+  const isFirstRender = useRef(true)
+
+  useEffect(() => {
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    const headingId = ROUTE_TITLE_IDS[pathname] ?? (pathname.startsWith('/docs/') ? 'docs-title' : undefined)
+    if (!headingId) return
+    const frame = window.requestAnimationFrame(() => {
+      const heading = document.getElementById(headingId)
+      if (heading && typeof heading.focus === 'function') {
+        heading.setAttribute('tabindex', '-1')
+        heading.focus({ preventScroll: true })
+      }
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname])
+
+  return null
+}
+
 function AppRoutes() {
   const { loading, error } = useContent()
   return (
     <SiteShell>
-      <Suspense fallback={<p className="page-content docs-message" role="status">Abriendo la sección…</p>}>
+      <ScrollManager />
+      <Suspense
+        fallback={
+          <div className="page-content docs-message">
+            <FragmentLoader variant="section" label="Abriendo la sección…" />
+          </div>
+        }
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/docs" element={loading || error ? <ContentUnavailable /> : <DocsPage />} />
@@ -45,11 +95,13 @@ function AppRoutes() {
 export default function App() {
   return (
     <HashRouter>
-      <ThemeProvider>
-        <ContentProvider>
-          <AppRoutes />
-        </ContentProvider>
-      </ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ThemeProvider>
+          <ContentProvider>
+            <AppRoutes />
+          </ContentProvider>
+        </ThemeProvider>
+      </MotionConfig>
     </HashRouter>
   )
 }

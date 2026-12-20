@@ -12,8 +12,8 @@ const unit = {
   order: 1,
   readme: 'ut1-it-ot/README.md',
   readmeUrl: 'content/ut1-it-ot/README.md',
-  sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/ut1-it-ot/README.md',
-  folderUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/tree/master/ut1-it-ot',
+  sourceUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/blob/master/ut1-it-ot/README.md',
+  folderUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/tree/master/ut1-it-ot',
 }
 
 const futureUnit = {
@@ -24,18 +24,18 @@ const futureUnit = {
   order: 10,
   readme: 'ut10-analisis-final/README.md',
   readmeUrl: 'content/ut10-analisis-final/README.md',
-  sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/ut10-analisis-final/README.md',
-  folderUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/tree/master/ut10-analisis-final',
+  sourceUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/blob/master/ut10-analisis-final/README.md',
+  folderUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/tree/master/ut10-analisis-final',
 }
 
 const manifest: ContentManifest = {
   schemaVersion: 1,
-  repositoryUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04',
+  repositoryUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04',
   sourceRef: 'master',
   makeCodeEditorUrl: 'https://makecode.microbit.org/',
   projectReadme: {
     path: 'content/README.md',
-    sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/README.md',
+    sourceUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/blob/master/README.md',
   },
   units: [unit, futureUnit],
   resources: [{
@@ -45,7 +45,7 @@ const manifest: ContentManifest = {
     category: 'MakeCode',
     extension: 'ts',
     size: 1024,
-    sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/main.ts',
+    sourceUrl: 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04/blob/master/main.ts',
   }],
 }
 
@@ -114,7 +114,10 @@ describe('application navigation', () => {
     expect(downloadLink).toHaveAttribute('download', 'main.ts')
   })
 
-  it('navigates from the header to the 3D viewer route', async () => {
+  it('navigates from the header to the 3D viewer route and scrolls to top', async () => {
+    const scrollToMock = vi.fn()
+    Object.defineProperty(window, 'scrollTo', { value: scrollToMock, writable: true })
+
     const user = userEvent.setup()
     render(<App />)
 
@@ -123,6 +126,8 @@ describe('application navigation', () => {
     await user.click(viewerLink)
 
     expect(await screen.findByRole('heading', { name: 'Modelos originales.' })).toBeInTheDocument()
+    expect(document.getElementById('lab-title')).toBeInTheDocument()
+    expect(scrollToMock).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'auto' })
   })
 
   it('keeps the original README facts and references represented on the homepage', async () => {

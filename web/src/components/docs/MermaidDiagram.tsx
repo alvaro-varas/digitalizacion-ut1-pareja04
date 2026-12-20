@@ -26,7 +26,10 @@ export default function MermaidDiagram({ chart, onError }: MermaidDiagramProps) 
           fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
           themeVariables: isDark
             ? {
+                darkMode: true,
                 background: '#22212c',
+                mainBkg: '#2c293a',
+                nodeBorder: '#bd93f9',
                 primaryColor: '#2c293a',
                 primaryTextColor: '#f1eef8',
                 primaryBorderColor: '#bd93f9',
@@ -40,10 +43,17 @@ export default function MermaidDiagram({ chart, onError }: MermaidDiagramProps) 
                 clusterBkg: '#262334',
                 clusterBorder: '#4e4866',
                 edgeLabelBackground: '#22212c',
+                attributeBackgroundColorOdd: '#2a2738',
+                attributeBackgroundColorEven: '#23202f',
+                rowOdd: '#2a2738',
+                rowEven: '#23202f',
                 fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
               }
             : {
+                darkMode: false,
                 background: '#f2ead8',
+                mainBkg: '#efe5cf',
+                nodeBorder: '#8b4513',
                 primaryColor: '#efe5cf',
                 primaryTextColor: '#2b2016',
                 primaryBorderColor: '#8b4513',
@@ -57,6 +67,10 @@ export default function MermaidDiagram({ chart, onError }: MermaidDiagramProps) 
                 clusterBkg: '#ede3cc',
                 clusterBorder: '#c5b396',
                 edgeLabelBackground: '#f2ead8',
+                attributeBackgroundColorOdd: '#efe5cf',
+                attributeBackgroundColorEven: '#f7f1e3',
+                rowOdd: '#efe5cf',
+                rowEven: '#f7f1e3',
                 fontFamily: '"Hanken Grotesk", ui-sans-serif, sans-serif',
               },
         })

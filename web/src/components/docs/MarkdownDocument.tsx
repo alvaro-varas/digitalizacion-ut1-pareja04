@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { isValidElement, useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { MouseEvent } from 'react'
 import { ExternalLink, Maximize2, X } from 'lucide-react'
@@ -186,7 +186,12 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
       }
       return <code className={className} {...props}>{children}</code>
     },
-    pre: ({ children }) => <pre className="markdown-code">{children}</pre>,
+    pre: ({ children }) => {
+      if (isValidElement<{ className?: string }>(children) && children.props.className?.includes('language-mermaid')) {
+        return <>{children}</>
+      }
+      return <pre className="markdown-code">{children}</pre>
+    },
   }
 
   return (

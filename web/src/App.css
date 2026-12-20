@@ -1244,15 +1244,40 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
 .markdown-body .mermaid-diagram {
   max-width: 100%;
   overflow: auto;
+  margin-block: 1.4em;
   padding: var(--space-lg);
   border: 1px solid var(--color-rule);
   background: var(--color-paper-2);
 }
 
 .mermaid-diagram svg {
+  display: block;
   min-width: 400px;
   max-width: 100%;
   margin-inline: auto;
+}
+
+:root[data-theme='dracula'] .mermaid-diagram .row-rect-odd path,
+:root[data-theme='dracula'] .mermaid-diagram .attributeBoxOdd {
+  fill: #2a2738 !important;
+}
+
+:root[data-theme='dracula'] .mermaid-diagram .row-rect-even path,
+:root[data-theme='dracula'] .mermaid-diagram .attributeBoxEven {
+  fill: #23202f !important;
+}
+
+:root[data-theme='dracula'] .mermaid-diagram .entityBox,
+:root[data-theme='dracula'] .mermaid-diagram .node rect {
+  fill: #2c293a;
+  stroke: #bd93f9;
+}
+
+:root[data-theme='dracula'] .mermaid-diagram .entityLabel,
+:root[data-theme='dracula'] .mermaid-diagram .nodeLabel,
+:root[data-theme='dracula'] .mermaid-diagram text {
+  fill: #f1eef8;
+  color: #f1eef8;
 }
 
 .fragment-loader {

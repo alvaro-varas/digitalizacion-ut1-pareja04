@@ -35,6 +35,7 @@ const ui = {
 };
 let contadorOk = 0, contadorError = 0;
 let puerto = null, lector = null, temporizadorSimulacion = null, leyendo = false;
+const MAX_LINEAS_LOG = 50;
 
 function pintarCabeceraEmpresa() {
   ui.empresa.textContent = "PYME: ";
@@ -53,7 +54,9 @@ if (!hayConfig) {
 
 function log(mensaje) {
   const hora = new Date().toLocaleTimeString("es-ES");
-  ui.log.textContent = `[${hora}] ${mensaje}\n` + ui.log.textContent;
+  const lineas = ui.log.textContent ? ui.log.textContent.split("\n").filter(Boolean) : [];
+  lineas.unshift(`[${hora}] ${mensaje}`);
+  ui.log.textContent = lineas.slice(0, MAX_LINEAS_LOG).join("\n") + "\n";
 }
 function ponerEstado(texto, conectado) {
   ui.estado.textContent = texto;

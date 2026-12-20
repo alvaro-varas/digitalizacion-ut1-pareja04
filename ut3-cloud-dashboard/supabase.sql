@@ -17,9 +17,11 @@ create table if not exists public.telemetria (
 alter table public.telemetria enable row level security;
 
 -- La clave pública (rol anon) solo puede INSERTAR y LEER, nunca borrar ni modificar
+drop policy if exists "anon_insert_telemetria" on public.telemetria;
 create policy "anon_insert_telemetria" on public.telemetria
   for insert to anon with check (true);
 
+drop policy if exists "anon_select_telemetria" on public.telemetria;
 create policy "anon_select_telemetria" on public.telemetria
   for select to anon using (true);
 

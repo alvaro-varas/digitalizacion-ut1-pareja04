@@ -4,16 +4,15 @@ Aplicación web para **Quesería Artesanal Montes de Zamora S.L.** que recoge la
 
 ![Arquitectura por capas UT3: Mist, Edge, Fog y Cloud](../assets/diagrams/07-arquitectura-capas-ut3.svg)
 
-**Canvas interactivo:**
-En Canva tienes el diagrama completo del proyecto: https://canva.link/71cq3xnux3q99mo. El lienzo muestra cada capa (Mist, Edge, Fog, Cloud) y cómo se conectan con los sensores y la nube.
+El [diagrama interactivo en Canva](https://canva.link/71cq3xnux3q99mo) muestra cada capa del proyecto (Mist, Edge, Fog, Cloud) y cómo se conectan con los sensores y la nube.
 
 [Abrir diagrama interactivo de arquitectura (Archify)](../assets/diagrams/09-arquitectura-interactiva-ut3.html)
 
 ## Puesta en marcha rápida
 
-1. **Ejecución:** abre `ut3-cloud-dashboard/` con Live Server (o `npx serve .`) en **Chrome o Edge** de escritorio, o entra en la pestaña **Monitor UT3** de la web del proyecto.
-2. **Micro:bit (UT2):** conecta la placa por USB con [`main.ts`](../main.ts) cargado (`115200` baudios, JSON cada `2000 ms`), cierra el monitor de MakeCode y pulsa **Conectar Micro:bit** (o usa **Modo simulación**).
-3. **Supabase:** proyecto en región europea **`eu-west-1` (Irlanda)** creado ejecutando [`supabase.sql`](supabase.sql) (tabla `public.telemetria` con **RLS** activo para `INSERT`/`SELECT` del rol `anon`), conectado mediante URL y clave pública en `config.js` (excluido de Git).
+1. Abre `ut3-cloud-dashboard/` con Live Server (o `npx serve .`) en **Chrome o Edge** de escritorio, o entra en la pestaña **Monitor UT3** de la web del proyecto.
+2. Conecta la Micro:bit (UT2) por USB con [`main.ts`](../main.ts) cargado (`115200` baudios, JSON cada `2000 ms`), cierra el monitor de MakeCode y pulsa **Conectar Micro:bit** (o usa **Modo simulación**).
+3. Crea un proyecto de Supabase en la región europea **`eu-west-1` (Irlanda)** ejecutando [`supabase.sql`](supabase.sql), que crea la tabla `public.telemetria` con **RLS** activo para `INSERT`/`SELECT` del rol `anon`, y conéctalo mediante URL y clave pública en `config.js` (excluido de Git).
 
 ## Esquema de datos (`public.telemetria`)
 

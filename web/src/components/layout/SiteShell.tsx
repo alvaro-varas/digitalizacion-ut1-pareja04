@@ -1,4 +1,4 @@
-import { Activity, BookOpen, Boxes, Download, Moon, Sun } from 'lucide-react'
+import { Activity, BookOpen, Boxes, Clapperboard, Download, Moon, Sun } from 'lucide-react'
 import type { PropsWithChildren } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useTheme } from '../../contexts/useTheme'
@@ -50,6 +50,10 @@ export default function SiteShell({ children }: PropsWithChildren) {
             <NavLink to="/monitor">
               <Activity size={16} aria-hidden="true" />
               Monitor UT3
+            </NavLink>
+            <NavLink to="/videos" className="site-nav__videos">
+              <Clapperboard size={16} aria-hidden="true" />
+              Vídeos
             </NavLink>
             <ThemeToggle />
           </nav>

@@ -50,3 +50,9 @@ odd/
 
 # Metadatos locales de herramientas de diseño
 .hallmark/
+
+# Taller local de vídeo y skills de workspace
+.agents/
+videos/.local/
+videos/refs/
+videos/public/diagrams/

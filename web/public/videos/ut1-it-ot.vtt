@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:06.319
+Jorgito: Oye Paquito, si en esta quesería de Zamora todo huele tan bien, ¿qué problema hay con revisar la
+
+00:00:06.319 --> 00:00:08.090
+Jorgito: cámara a ojo de vez en cuando?
+
+00:00:08.540 --> 00:00:14.650
+Paquito: ¡Ahí está el lío, Jorgito! En Quesería Artesanal Montes de Zamora, la supervisión manual
+
+00:00:14.650 --> 00:00:21.176
+Paquito: dificulta detectar rápido condiciones desfavorables y pone en riesgo lotes enteros. Por eso en
+
+00:00:21.176 --> 00:00:27.563
+Paquito: la UT1 analizamos el entorno OT, la cámara física, y el entorno IT, que recibe y muestra los
+
+00:00:27.563 --> 00:00:27.980
+Paquito: datos.
+
+00:00:28.380 --> 00:00:30.700
+Jorgito: ¿Y qué números vigilamos ahí dentro?
+
+00:00:31.050 --> 00:00:39.766
+Paquito: Tres umbrales iniciales: temperatura mayor de 12 °C, luz por encima de 50 por posibles aperturas
+
+00:00:39.766 --> 00:00:48.118
+Paquito: de puerta y aceleración en Z de ±1500 mg por golpes o movimientos raros. Así protegemos cada
+
+00:00:48.118 --> 00:00:55.290
+Paquito: lote artesanal. Tienes el análisis y el diagrama IT/OT en la web, apartado UT1.

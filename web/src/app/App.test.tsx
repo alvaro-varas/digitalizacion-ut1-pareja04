@@ -147,6 +147,25 @@ describe('application navigation', () => {
     )
   })
 
+  it('navigates from the header to the videos page and exposes unit video assets', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const videosLink = await screen.findByRole('link', { name: 'Vídeos' })
+    expect(videosLink).toHaveAttribute('href', '#/videos')
+    await user.click(videosLink)
+
+    expect(await screen.findByRole('heading', { name: 'Vídeos pixel art del proyecto.' })).toBeInTheDocument()
+    expect(document.getElementById('videos-title')).toBeInTheDocument()
+
+    const video = document.querySelector('video')
+    expect(video).not.toBeNull()
+    expect(video?.getAttribute('poster')).toMatch(/videos\/ut1-it-ot-poster\.webp$/)
+    expect(video?.querySelector('source')?.getAttribute('src')).toMatch(/videos\/ut1-it-ot\.mp4$/)
+    expect(video?.querySelector('track')?.getAttribute('src')).toMatch(/videos\/ut1-it-ot\.vtt$/)
+    expect(screen.getByRole('link', { name: 'Abrir README de UT1' })).toHaveAttribute('href', '#/docs/ut1-it-ot')
+  })
+
   it('links every discovered unit from the homepage to its document and source folder', async () => {
     render(<App />)
 

@@ -1,0 +1,37 @@
+{
+  "name": "queseria-videos",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "sync:diagrams": "node scripts/sync-diagrams.mjs",
+    "clean:sprites": "node scripts/pixel-clean.mjs",
+    "prep:audio": "node scripts/prepare-audio.mjs",
+    "synth:pilot": "node scripts/synth-chiptune.mjs --duration 19 --alert 4.42",
+    "render:pilot": "remotion render src/index.ts PilotUT1 .local/piloto-v3.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:ut1": "remotion render src/index.ts UT1 ../web/public/videos/ut1-it-ot.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
+    "render:ut2": "remotion render src/index.ts UT2 ../web/public/videos/ut2-thd-microbit.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
+    "render:ut3": "remotion render src/index.ts UT3 ../web/public/videos/ut3-cloud-dashboard.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
+    "render:all": "npm run sync:diagrams && npm run prep:audio && npm run render:ut1 && npm run render:ut2 && npm run render:ut3"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "pngjs": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.550",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.175.0",
+    "typescript": "^5.7.0"
+  }
+}

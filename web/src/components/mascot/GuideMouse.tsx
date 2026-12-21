@@ -48,6 +48,12 @@ function getRouteHint(pathname: string): RouteHint {
       message: 'Conecta la micro:bit v2 por USB o activa el modo simulación para probar la telemetría.',
     }
   }
+  if (pathname === '/videos') {
+    return {
+      label: 'Vídeos',
+      message: 'Paquito y Jorgito explican UT1, UT2 y UT3 en pixel art con subtítulos y datos reales del proyecto.',
+    }
+  }
   return {
     label: 'Guía',
     message: 'Usa los enlaces rápidos para volver a cualquier sección del proyecto.',
@@ -60,6 +66,7 @@ const QUICK_LINKS = [
   { to: '/downloads', label: 'Descargas' },
   { to: '/lab', label: 'Laboratorio 3D' },
   { to: '/monitor', label: 'Monitor UT3' },
+  { to: '/videos', label: 'Vídeos' },
 ] as const
 
 function readInitialCatPreference(): boolean {

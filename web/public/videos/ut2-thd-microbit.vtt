@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.850 --> 00:00:07.146
+Jorgito: ¡Uy! Empujé la puerta azul un segundo y la plaquita de la pared se puso roja con una equis. ¿Qué
+
+00:00:07.146 --> 00:00:08.130
+Jorgito: acaba de pasar?
+
+00:00:08.580 --> 00:00:15.946
+Paquito: En la UT1 teníamos los umbrales en papel, pero faltaba un nodo físico autónomo. En la UT2
+
+00:00:15.946 --> 00:00:23.809
+Paquito: añadimos una BBC micro:bit v2 programada en MakeCode como nodo Edge Computing, en su carcasa de
+
+00:00:23.809 --> 00:00:31.755
+Paquito: PLA. Al arrancar abre USB serie a 115200 baudios, toca dos veces su melodía de bienvenida y mide
+
+00:00:31.755 --> 00:00:34.900
+Paquito: cada 2000 ms temperatura, luz y eje Z.
+
+00:00:35.250 --> 00:00:43.538
+Paquito: Evalúa cada sensor por separado: > 12 °C muestra Ghost; luz > 50 (umbral provisional) muestra
+
+00:00:43.538 --> 00:00:51.825
+Paquito: Tortoise; y ±1500 mg en Z muestra Sad. Si cualquiera salta, activa P0 y fija el icono general
+
+00:00:51.825 --> 00:00:56.370
+Paquito: No; si todo va bien, apaga P0 y limpia la pantalla.
+
+00:00:56.720 --> 00:00:59.040
+Jorgito: ¿Y manda un mensaje al ordenador?
+
+00:00:59.340 --> 00:01:07.109
+Paquito: Sí: cada dos segundos envía una línea JSON con temp, lux, acc y alert (0 o 1). Así la cámara
+
+00:01:07.109 --> 00:01:14.540
+Paquito: responde al instante sin Internet. Tienes main.ts y los STL en la sección UT2 de la web.

@@ -12,6 +12,7 @@ const DownloadsPage = lazy(() => import('../components/downloads/DownloadsPage')
 const HomePage = lazy(() => import('../components/home/HomePage'))
 const ModelViewer = lazy(() => import('../components/viewer/ModelViewer'))
 const MonitorPage = lazy(() => import('../components/monitor/MonitorPage'))
+const VideosPage = lazy(() => import('../components/videos/VideosPage'))
 
 function ContentUnavailable() {
   const { loading, error } = useContent()
@@ -37,6 +38,7 @@ const ROUTE_TITLE_IDS: Record<string, string> = {
   '/downloads': 'downloads-title',
   '/lab': 'lab-title',
   '/monitor': 'monitor-title',
+  '/videos': 'videos-title',
 }
 
 function ScrollManager() {
@@ -85,6 +87,7 @@ function AppRoutes() {
           <Route path="/downloads" element={loading || error ? <ContentUnavailable /> : <DownloadsPage />} />
           <Route path="/lab" element={loading || error ? <ContentUnavailable /> : <ModelViewer />} />
           <Route path="/monitor" element={loading || error ? <ContentUnavailable /> : <MonitorPage />} />
+          <Route path="/videos" element={loading || error ? <ContentUnavailable /> : <VideosPage />} />
           <Route path="*" element={<div className="page-content docs-message"><h1>Página no encontrada.</h1><Link to="/">Volver al inicio</Link></div>} />
         </Routes>
       </Suspense>

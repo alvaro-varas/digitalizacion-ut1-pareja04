@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:08.060
+Jorgito: Muy bien, Paquito, la micro:bit manda líneas JSON por USB, pero ¿quién guarda todo eso si nadie
+
+00:00:08.060 --> 00:00:10.010
+Jorgito: está mirando la pantalla?
+
+00:00:10.460 --> 00:00:18.630
+Paquito: En la UT2 teníamos alertas locales y salida serie, pero faltaban gráficas e histórico. En la UT3
+
+00:00:18.630 --> 00:00:26.714
+Paquito: creamos un panel web con Web Serial, Chart.js y Supabase en Irlanda (UE). El flujo cruza cuatro
+
+00:00:26.714 --> 00:00:34.714
+Paquito: capas: Mist, Edge, Fog y Cloud. En Chrome, Edge o Brave abre el puerto a 115200 baudios, o usa
+
+00:00:34.714 --> 00:00:39.820
+Paquito: modo simulación, y validarTrama descarta líneas malformadas.
+
+00:00:40.170 --> 00:00:47.447
+Paquito: Con tramas válidas, actualiza los cuatro indicadores y la gráfica de temperatura y luz en
+
+00:00:47.447 --> 00:00:55.215
+Paquito: Chart.js local hasta 30 puntos. Después envía cada registro por HTTPS a telemetria en Supabase,
+
+00:00:55.215 --> 00:01:02.411
+Paquito: con created_at del servidor y RLS (anon solo inserta y lee). Así pasamos de ~1500 EUR en
+
+00:01:02.411 --> 00:01:09.770
+Paquito: servidor local a 0 EUR en piloto gratis, sin datos personales. Pruébalo en el Monitor UT3.

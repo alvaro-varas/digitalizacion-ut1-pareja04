@@ -1,5 +1,7 @@
 # Guion UT3: Del sensor a la nube
 
+> La locución grabada y sus subtítulos son los de `scripts/prepare-audio.mjs` (copiados a `src/timings.ts` y troceados en `src/subtitles.ts`). Este documento conserva el borrador de guion; la duración real es 72 s / `2160` fotogramas.
+
 - Duración objetivo: ~62 s (aprox. 156 palabras, ~990 caracteres de voz).
 - Voces: Jorgito (`Toribio`, `iQXWnPwmu2KxbSS9c8R6`) y Paquito (`Dani`, `JbrH2BtbUMVi3ngghEHo`).
 - Fuentes verificadas: `ut3-cloud-dashboard/README.md`, `ut3-cloud-dashboard/app.js` y `ut3-cloud-dashboard/supabase.sql`.

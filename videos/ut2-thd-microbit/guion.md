@@ -1,5 +1,7 @@
 # Guion UT2: Control inteligente con BBC micro:bit v2
 
+> La locución grabada y sus subtítulos son los de `scripts/prepare-audio.mjs` (copiados a `src/timings.ts` y troceados en `src/subtitles.ts`). Este documento conserva el borrador de guion; las duraciones reales son 76,8 s / `2303` fotogramas.
+
 - Duración objetivo: ~62 s (aprox. 158 palabras, ~980 caracteres de voz).
 - Voces: Jorgito (`Toribio`, `iQXWnPwmu2KxbSS9c8R6`) y Paquito (`Dani`, `JbrH2BtbUMVi3ngghEHo`).
 - Fuentes verificadas: `README.md`, `ut2-thd-microbit/README.md` y `main.ts`.

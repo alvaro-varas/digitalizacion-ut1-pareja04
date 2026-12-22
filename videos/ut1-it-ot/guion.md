@@ -1,5 +1,7 @@
 # Guion UT1: Análisis del entorno IT/OT
 
+> La locución grabada y sus subtítulos son los de `scripts/prepare-audio.mjs` (copiados a `src/timings.ts` y troceados en `src/subtitles.ts`). Este documento conserva el borrador de guion; las duraciones reales son 57,5 s / `1725` fotogramas.
+
 - Duración objetivo: ~55 s (aprox. 138 palabras, ~860 caracteres de voz).
 - Voces: Jorgito (`Toribio`, `iQXWnPwmu2KxbSS9c8R6`) y Paquito (`Dani`, `JbrH2BtbUMVi3ngghEHo`).
 - Fuentes verificadas: `README.md` y `ut1-it-ot/README.md`.

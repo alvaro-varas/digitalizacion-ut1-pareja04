@@ -13,6 +13,7 @@ import {
   TempHudBadge,
 } from '../src/components/StageChrome'
 import { WallMicrobit2D } from '../src/components/WallMicrobit2D'
+import { getSubtitle } from '../src/subtitles'
 import { UNIT_TIMINGS } from '../src/timings'
 
 const { fontFamily: bodyFont } = loadChakra('normal', { weights: ['600', '700'], subsets: ['latin'] })
@@ -20,12 +21,15 @@ const { fontFamily: titleFont } = loadPressStart('normal', { weights: ['400'], s
 const { fontFamily: monoFont } = loadMono('normal', { weights: ['700'], subsets: ['latin'] })
 
 const T = UNIT_TIMINGS.UT1
-const [, TURN_2, TURN_3, TURN_4] = T.turns
+const [, TURN_2] = T.turns
 
-const HAT_POP_FRAME = 510 // Paquito starts explaining OT vs IT -> pops blackboard out of chistera
-const BOARD_OPEN_FRAME = 532
-const SCENE_THRESHOLDS_FRAME = 930 // TURN_4 start: 3 thresholds table
-const SCENE_EVOLUTION_FRAME = 1320 // Real evolution diagram UT1 -> UT2 -> UT3
+const DOOR_OPEN_START = 600 // "Por eso en la UT1 analizamos el entorno OT, la cámara física"
+const DOOR_OPEN_END = 656
+const HAT_POP_FRAME = 696 // Paquito pasa a "y el entorno IT, que recibe y muestra los datos"
+const BOARD_OPEN_FRAME = 718
+const TEMP_ALERT_FRAME = 410 // "condiciones desfavorables" -> 12,8 °C
+const SCENE_THRESHOLDS_FRAME = T.turns[3].startFrame - 2 // TURN_4: tres umbrales
+const SCENE_EVOLUTION_FRAME = T.turns[3].startFrame + 434 // "Así protegemos cada lote artesanal"
 const OUTRO_FRAME = 1525 // Clean outro card with GitHub Pages URL
 
 export function CompositionUT1() {
@@ -35,47 +39,33 @@ export function CompositionUT1() {
 
   const isBoardOpen = frame >= BOARD_OPEN_FRAME && frame < OUTRO_FRAME
   const isOutro = frame >= OUTRO_FRAME
-  const doorOpen =
-    frame < 120
-      ? 0
-      : frame < 230
-        ? interpolate(frame, [120, 190], [0, 0.72], { extrapolateRight: 'clamp' })
-        : 0.72
-  const isTempAlert = frame >= 300 && frame < BOARD_OPEN_FRAME
-  const tempVal = frame < 220 ? '11,5 °C' : frame < 300 ? '12,0 °C' : '12,8 °C'
+  const doorOpen = interpolate(frame, [DOOR_OPEN_START, DOOR_OPEN_END], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
+  const cellarFade = interpolate(frame, [BOARD_OPEN_FRAME, BOARD_OPEN_FRAME + 16], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
+  const showCellarUi = !isOutro && frame < BOARD_OPEN_FRAME + 16
+  const isTempAlert = frame >= TEMP_ALERT_FRAME && frame < BOARD_OPEN_FRAME
+  const tempVal = frame < 220 ? '11,5 °C' : frame < TEMP_ALERT_FRAME ? '12,0 °C' : '12,8 °C'
 
   // Jorgito walks gently toward the door, then steps aside when blackboard opens
   const jorgitoWalk = Math.min(1, Math.max(0, (frame - 8) / 50))
   const jorgitoLeft = isBoardOpen || isOutro ? 18 : Math.round(180 + jorgitoWalk * 165)
-  const jorgitoTop = isBoardOpen || isOutro ? 584 : 538 + (frame >= 8 && frame < 58 && Math.floor(frame / 6) % 2 === 0 ? -4 : 0)
-  const jorgitoSize = isBoardOpen || isOutro ? 244 : 292
+  const jorgitoTop = isBoardOpen || isOutro ? 620 : 518 + (frame >= 8 && frame < 58 && Math.floor(frame / 6) % 2 === 0 ? -4 : 0)
+  const jorgitoSize = isBoardOpen || isOutro ? 208 : 312
 
   // Paquito enters cleanly from the right when Turn 2 starts
   const paquitoEnter = Math.min(1, Math.max(0, (frame - (TURN_2.startFrame - 12)) / 26))
-  const paquitoLeft = isBoardOpen || isOutro ? 1626 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
-  const paquitoTop = isBoardOpen || isOutro ? 546 : 494
-  const paquitoSize = isBoardOpen || isOutro ? 274 : 332
+  const paquitoLeft = isBoardOpen || isOutro ? 1648 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
+  const paquitoTop = isBoardOpen || isOutro ? 588 : 478
+  const paquitoSize = isBoardOpen || isOutro ? 232 : 348
   const showMagicHat = frame >= TURN_2.startFrame && frame < BOARD_OPEN_FRAME
 
-  // Dynamic concise subtitle matching exact spoken segments
-  let speaker: 'JORGITO' | 'PAQUITO' = 'JORGITO'
-  let subtitle = 'Oye Paquito, si todo huele tan bien, ¿qué problema hay con revisar la cámara a ojo?'
-  if (frame >= TURN_2.startFrame && frame < 500) {
-    speaker = 'PAQUITO'
-    subtitle = 'La supervisión manual dificulta detectar rápido condiciones desfavorables y arriesga lotes enteros.'
-  } else if (frame >= 500 && frame < TURN_3.startFrame) {
-    speaker = 'PAQUITO'
-    subtitle = 'En la UT1 separamos el entorno OT (cámara física) y el entorno IT (datos y visualización).'
-  } else if (frame >= TURN_3.startFrame && frame < TURN_4.startFrame) {
-    speaker = 'JORGITO'
-    subtitle = '¿Y qué números vigilamos ahí dentro?'
-  } else if (frame >= TURN_4.startFrame && frame < SCENE_EVOLUTION_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'Tres umbrales iniciales: Temp > 12 °C, Luz > 50 y aceleración Z de ±1500 mg.'
-  } else if (frame >= SCENE_EVOLUTION_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'Así protegemos cada lote artesanal. Mira el análisis IT/OT en la web, apartado UT1.'
-  }
+  // Verbatim subtitles from the recorded voice script, synced to real pauses
+  const { speaker, text: subtitle } = getSubtitle('UT1', frame)
 
   const speaking = T.turns.some((t) => frame >= t.startFrame && frame <= t.endFrame)
   const bgmVolume = speaking ? 0.27 : 0.44
@@ -98,7 +88,7 @@ export function CompositionUT1() {
           <Audio src={staticFile(`audio/${turn.file}.wav`)} volume={1} />
         </Sequence>
       ))}
-      <Sequence from={300} durationInFrames={36}>
+      <Sequence from={TEMP_ALERT_FRAME} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx-alert.wav')} volume={0.48} />
       </Sequence>
       <Sequence from={HAT_POP_FRAME} durationInFrames={50}>
@@ -112,24 +102,23 @@ export function CompositionUT1() {
 
       <CellarBackdrop blinkOn={blinkOn} redWash={isTempAlert && !isBoardOpen && !isOutro} />
 
-      {/* Physically hinged cold-room door opening over cellar doorway */}
-      {!isBoardOpen && !isOutro && <CellarDoor openProgress={doorOpen} />}
+      {/* Cellar props fade out as the blackboard unfolds instead of popping */}
+      {showCellarUi && (
+        <div style={{ position: 'absolute', inset: 0, opacity: cellarFade, pointerEvents: 'none' }}>
+          {/* Physically hinged cold-room door opening over cellar doorway */}
+          <CellarDoor openProgress={doorOpen} />
 
-      {/* Detailed 2D pixel-art wall-mounted micro:bit v2 */}
-      {!isBoardOpen && !isOutro && (
-        <WallMicrobit2D
-          left={1285}
-          top={300}
-          matrixMode={isTempAlert ? 'no' : 'ok'}
-          blinkOn={blinkOn}
-          p0Active={isTempAlert}
-          cableLength={365}
-        />
-      )}
+          {/* Detailed 2D pixel-art wall-mounted micro:bit v2 */}
+          <WallMicrobit2D
+            left={1285}
+            top={300}
+            matrixMode={isTempAlert ? 'no' : 'ok'}
+            blinkOn={blinkOn}
+            p0Active={isTempAlert}
+            cableLength={365}
+          />
 
-      {/* Top-left context pill & top-right temp HUD during cellar scenes */}
-      {!isBoardOpen && !isOutro && (
-        <>
+          {/* Top-left context pill & top-right temp HUD during cellar scenes */}
           <div
             style={{
               position: 'absolute',
@@ -168,7 +157,7 @@ export function CompositionUT1() {
               />
             </div>
           )}
-        </>
+        </div>
       )}
 
       {/* Magic top hat -> slate blackboard carrying real repo diagrams and README tables */}

@@ -14,6 +14,7 @@ import {
 } from '../src/components/StageChrome'
 import { WallMicrobit2D } from '../src/components/WallMicrobit2D'
 import { Microbit3D, type MatrixMode } from '../src/Microbit3D'
+import { getSubtitle } from '../src/subtitles'
 import { UNIT_TIMINGS } from '../src/timings'
 
 const { fontFamily: bodyFont } = loadChakra('normal', { weights: ['600', '700'], subsets: ['latin'] })
@@ -21,9 +22,11 @@ const { fontFamily: titleFont } = loadPressStart('normal', { weights: ['400'], s
 const { fontFamily: monoFont } = loadMono('normal', { weights: ['700'], subsets: ['latin'] })
 
 const T = UNIT_TIMINGS.UT2
-const [, TURN_2, , TURN_4, TURN_5] = T.turns
+const [, TURN_2] = T.turns
 
-const ALERT_FRAME = 72 // Door opens -> > 12 °C -> wall micro:bit v2 flashes X
+const DOOR_PUSH_FRAME = 52 // "Empujé la puerta azul un segundo..."
+const DOOR_OPEN_END = 92
+const ALERT_FRAME = 152 // "...la plaquita de la pared se puso roja con una equis."
 const HAT_POP_FRAME = 450
 const BOARD_OPEN_FRAME = 474
 const SCENE_3D_CYCLE_FRAME = 474 // 3D micro:bit + 06-ciclo-programa.svg
@@ -39,27 +42,41 @@ export function CompositionUT2() {
   const isBoardOpen = frame >= BOARD_OPEN_FRAME && frame < OUTRO_FRAME
   const isOutro = frame >= OUTRO_FRAME
   const isAlert = frame >= ALERT_FRAME
+  const alertReaction = isAlert && frame < ALERT_FRAME + 75
 
-  const doorOpen =
-    frame < 30
-      ? 0
-      : frame < 110
-        ? interpolate(frame, [30, 82], [0, 0.85], { extrapolateRight: 'clamp' })
-        : 0.85
+  const doorOpen = interpolate(frame, [DOOR_PUSH_FRAME, DOOR_OPEN_END], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
+  const cellarFade = interpolate(frame, [BOARD_OPEN_FRAME, BOARD_OPEN_FRAME + 16], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
+  const showCellarUi = !isOutro && frame < BOARD_OPEN_FRAME + 16
   const tempVal = frame < 55 ? '11,6 °C' : frame < ALERT_FRAME ? '12,0 °C' : '13,2 °C'
 
+  const pushLean = interpolate(frame, [40, 58, 78], [0, 1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
   const jorgitoJump =
     isAlert && !isBoardOpen && frame < ALERT_FRAME + 18
       ? -Math.round(Math.sin(((frame - ALERT_FRAME) / 18) * Math.PI) * 34)
       : 0
-  const jorgitoLeft = isBoardOpen || isOutro ? 16 : 330
-  const jorgitoTop = isBoardOpen || isOutro ? 584 : 536 + jorgitoJump
-  const jorgitoSize = isBoardOpen || isOutro ? 244 : 292
+  const jorgitoLeft = isBoardOpen || isOutro ? 16 : 330 - Math.round(pushLean * 26)
+  const jorgitoTop = isBoardOpen || isOutro ? 620 : 516 + jorgitoJump
+  const jorgitoSize = isBoardOpen || isOutro ? 208 : 312
+  const jorgitoTransform =
+    isAlert && !isBoardOpen && !isOutro && frame < ALERT_FRAME + 20
+      ? 'rotate(-8deg) scale(0.96,1.08)'
+      : pushLean > 0.01
+        ? `rotate(-${Math.round(pushLean * 6)}deg)`
+        : 'none'
 
   const paquitoEnter = Math.min(1, Math.max(0, (frame - (TURN_2.startFrame - 12)) / 24))
-  const paquitoLeft = isBoardOpen || isOutro ? 1626 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
-  const paquitoTop = isBoardOpen || isOutro ? 546 : 494
-  const paquitoSize = isBoardOpen || isOutro ? 274 : 332
+  const paquitoLeft = isBoardOpen || isOutro ? 1648 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
+  const paquitoTop = isBoardOpen || isOutro ? 588 : 478
+  const paquitoSize = isBoardOpen || isOutro ? 232 : 348
   const showMagicHat = frame >= TURN_2.startFrame && frame < BOARD_OPEN_FRAME
 
   // 3D BBC micro:bit v2 matrix mode synced to main.ts spoken order
@@ -99,27 +116,8 @@ export function CompositionUT2() {
   const normRot = ((rotY % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
   const showingBack = normRot > Math.PI * 0.52 && normRot < Math.PI * 1.48
 
-  let speaker: 'JORGITO' | 'PAQUITO' = 'JORGITO'
-  let subtitle = '¡Uy! Empujé la puerta azul un segundo y la plaquita se puso roja con una equis.'
-  if (frame >= TURN_2.startFrame && frame < HAT_POP_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'En UT2 sumamos una BBC micro:bit v2 en MakeCode (Edge Computing), con carcasa en PLA.'
-  } else if (frame >= HAT_POP_FRAME && frame < SCENE_ICONS_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'Abre USB serie a 115200 baudios, toca 2 veces la melodía inicial y lee cada 2000 ms.'
-  } else if (frame >= SCENE_ICONS_FRAME && frame < SCENE_ICONS_FRAME + 400) {
-    speaker = 'PAQUITO'
-    subtitle = '> 12 °C: Ghost · Luz > 50 (provisional): Tortoise · Eje Z ±1500 mg: Sad.'
-  } else if (frame >= SCENE_ICONS_FRAME + 400 && frame < TURN_4.startFrame) {
-    speaker = 'PAQUITO'
-    subtitle = 'Si cualquiera salta: P0 = 1 e icono general No (X). Si no: P0 = 0 y pantalla limpia.'
-  } else if (frame >= TURN_4.startFrame && frame < TURN_5.startFrame) {
-    speaker = 'JORGITO'
-    subtitle = '¿Y manda un mensaje al ordenador?'
-  } else if (frame >= TURN_5.startFrame) {
-    speaker = 'PAQUITO'
-    subtitle = 'Cada 2 s envía JSON por USB serie. Respuesta instantánea sin Internet.'
-  }
+  // Verbatim subtitles from the recorded voice script, synced to real pauses
+  const { speaker, text: subtitle } = getSubtitle('UT2', frame)
 
   const speaking = T.turns.some((t) => frame >= t.startFrame && frame <= t.endFrame)
   const bgmVolume = speaking ? 0.26 : 0.44
@@ -154,10 +152,10 @@ export function CompositionUT2() {
         </Sequence>
       ))}
 
-      <CellarBackdrop blinkOn={blinkOn} redWash={isAlert && !isBoardOpen && !isOutro} />
+      <CellarBackdrop blinkOn={blinkOn} redWash={alertReaction && !isBoardOpen && !isOutro} />
 
-      {!isBoardOpen && !isOutro && (
-        <>
+      {showCellarUi && (
+        <div style={{ position: 'absolute', inset: 0, opacity: cellarFade, pointerEvents: 'none' }}>
           <CellarDoor openProgress={doorOpen} />
           <WallMicrobit2D
             left={1285}
@@ -204,7 +202,7 @@ export function CompositionUT2() {
               />
             </div>
           )}
-        </>
+        </div>
       )}
 
       {!isOutro && (
@@ -373,11 +371,11 @@ export function CompositionUT2() {
           height: jorgitoSize,
           imageRendering: 'pixelated',
           transformOrigin: 'center bottom',
-          transform: isAlert && !isBoardOpen && !isOutro && frame < ALERT_FRAME + 20 ? 'rotate(-8deg) scale(0.96,1.08)' : 'none',
+          transform: isBoardOpen || isOutro ? 'none' : jorgitoTransform,
         }}
       />
 
-      {!isBoardOpen && !isOutro && isAlert && (
+      {!isBoardOpen && !isOutro && alertReaction && (
         <div
           style={{
             position: 'absolute',

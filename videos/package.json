@@ -14,7 +14,8 @@
     "render:ut1": "remotion render src/index.ts UT1 ../web/public/videos/ut1-it-ot.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
     "render:ut2": "remotion render src/index.ts UT2 ../web/public/videos/ut2-thd-microbit.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
     "render:ut3": "remotion render src/index.ts UT3 ../web/public/videos/ut3-cloud-dashboard.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
-    "render:all": "npm run sync:diagrams && npm run prep:audio && npm run render:ut1 && npm run render:ut2 && npm run render:ut3"
+    "render:all": "npm run sync:diagrams && npm run prep:audio && npm run render:ut1 && npm run render:ut2 && npm run render:ut3",
+    "posters": "node scripts/render-posters.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

@@ -1,21 +1,29 @@
 import { useMemo } from 'react'
-import { buildMicrobitBoardRects, type MicrobitBoardOptions } from '../spritesV2'
+import {
+  buildMicrobitSpriteRects,
+  MICROBIT_SPRITE_H,
+  MICROBIT_SPRITE_SCALE,
+  MICROBIT_SPRITE_W,
+  type MicrobitSpriteMatrixMode,
+} from './microbitSprite'
 
 export interface WallMicrobit2DProps {
   left: number
   top: number
-  matrixMode: MicrobitBoardOptions['matrixMode']
+  matrixMode: MicrobitSpriteMatrixMode
   blinkOn: boolean
   p0Active?: boolean
   usbPulse?: boolean
   cableLength?: number
   packetText?: string
   packetProgress?: number
+  scale?: number
 }
 
 /**
- * Detailed 2D pixel-art BBC micro:bit v2 mounted on the cellar wall bracket.
- * Uses the exact 164x126 pixel matrix (buttons A/B, touch logo, mic LED, 5x5 matrix, gold edge connector).
+ * Native pixel-art BBC micro:bit v2 on its wooden cellar mount.
+ * Drawn on a 64x48 logical grid and scaled by an exact integer factor (default 3 ->
+ * 192x144) so its pixels match the cat and mouse sprites (~2.8 px per pixel).
  */
 export function WallMicrobit2D({
   left,
@@ -27,22 +35,24 @@ export function WallMicrobit2D({
   cableLength = 350,
   packetText,
   packetProgress = 0,
+  scale = MICROBIT_SPRITE_SCALE,
 }: WallMicrobit2DProps) {
+  const spriteW = MICROBIT_SPRITE_W * scale
+  const spriteH = MICROBIT_SPRITE_H * scale
+  const cableW = scale * 4
+  const cableStripe = scale
+  const cableTop = (MICROBIT_SPRITE_H - 5) * scale
+
   const rects = useMemo(
     () =>
-      buildMicrobitBoardRects({
+      buildMicrobitSpriteRects({
         matrixMode,
         blinkOn,
         p0Active,
         usbPulse,
-        highlightPart: 'none',
       }),
     [matrixMode, blinkOn, p0Active, usbPulse],
   )
-
-  const width = 236
-  const height = 182
-  const bracketPad = 14
 
   return (
     <div
@@ -50,34 +60,55 @@ export function WallMicrobit2D({
         position: 'absolute',
         left,
         top,
-        width: width + bracketPad * 2,
-        height: height + bracketPad * 2,
+        width: spriteW,
+        height: spriteH,
       }}
     >
-      {/* Cable running down behind bracket to wooden cellar floor */}
+      {/* USB cable running down behind the mount to the cellar floor */}
       <div
         style={{
           position: 'absolute',
-          left: (width + bracketPad * 2) / 2 - 7,
-          top: height + bracketPad * 2 - 8,
-          width: 14,
+          left: spriteW / 2 - cableW / 2,
+          top: cableTop,
+          width: cableW,
           height: cableLength,
           backgroundColor: '#35566a',
-          borderLeft: '3px solid #75a6c2',
-          borderRight: '3px solid #1b2d38',
         }}
       >
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: cableStripe,
+            height: '100%',
+            backgroundColor: '#75a6c2',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            width: cableStripe,
+            height: '100%',
+            backgroundColor: '#1b2d38',
+          }}
+        />
         {packetText && (
           <div
             style={{
               position: 'absolute',
               left: '50%',
-              top: Math.round(packetProgress * Math.max(40, cableLength - 90)),
+              top: Math.round(
+                spriteH -
+                  cableTop +
+                  packetProgress * Math.max(40, cableLength - 90),
+              ),
               transform: 'translateX(-50%)',
               padding: '4px 10px',
               backgroundColor: '#1d2f3c',
-              border: '3px solid #7cd0ff',
-              borderRadius: 6,
+              border: '4px solid #7cd0ff',
               color: '#b8e8ff',
               fontFamily: 'monospace',
               fontWeight: 700,
@@ -91,69 +122,18 @@ export function WallMicrobit2D({
         )}
       </div>
 
-      {/* Wooden & parchment wall mount bracket with 4 corner screws */}
-      <div
-        style={{
-          position: 'relative',
-          width: width + bracketPad * 2,
-          height: height + bracketPad * 2,
-          backgroundColor: '#4c3220',
-          border: '6px solid #211612',
-          boxShadow: 'inset 0 0 0 4px #754f34, 0 10px 0 rgba(18,11,8,0.6)',
-          borderRadius: 12,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+      {/* Crisp 64x48 pixel-art micro:bit v2 at integer scale */}
+      <svg
+        width={spriteW}
+        height={spriteH}
+        viewBox={`0 0 ${MICROBIT_SPRITE_W} ${MICROBIT_SPRITE_H}`}
+        shapeRendering="crispEdges"
+        style={{ display: 'block', position: 'relative' }}
       >
-        {[
-          { left: 8, top: 8 },
-          { right: 8, top: 8 },
-          { left: 8, bottom: 8 },
-          { right: 8, bottom: 8 },
-        ].map((pos, idx) => (
-          <div
-            key={idx}
-            style={{
-              position: 'absolute',
-              width: 10,
-              height: 10,
-              borderRadius: '50%',
-              backgroundColor: '#b9bec7',
-              border: '2px solid #211612',
-              ...pos,
-            }}
-          />
+        {rects.map((r, i) => (
+          <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />
         ))}
-
-        {/* Crisp 2D pixel-art micro:bit v2 SVG */}
-        <svg
-          width={width}
-          height={height}
-          viewBox="0 0 164 126"
-          shapeRendering="crispEdges"
-          style={{ display: 'block' }}
-        >
-          {rects.map((r, i) => (
-            <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />
-          ))}
-        </svg>
-
-        {/* P0 alert LED on mount edge */}
-        <div
-          style={{
-            position: 'absolute',
-            right: -12,
-            top: 22,
-            width: 18,
-            height: 18,
-            borderRadius: '50%',
-            backgroundColor: p0Active ? (blinkOn ? '#ff644f' : '#c9382a') : '#4d6f5a',
-            border: '3px solid #211612',
-            boxShadow: p0Active && blinkOn ? '0 0 18px 6px rgba(255,95,70,0.65)' : 'none',
-          }}
-        />
-      </div>
+      </svg>
     </div>
   )
 }

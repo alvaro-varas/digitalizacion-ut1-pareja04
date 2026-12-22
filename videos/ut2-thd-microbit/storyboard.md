@@ -1,14 +1,13 @@
 # Storyboard UT2: Control inteligente con BBC micro:bit v2
 
-Resolución interna `640x360` escalada x3 a `1920x1080` (`30 fps`, ~62 s / `1860` fotogramas).
+Resolución interna `640x360` escalada x3 a `1920x1080` (`30 fps`, 76,8 s / `2303` fotogramas).
 
 | Tiempo | Escena y plano | Acción de personajes | Audio y SFX | Texto en pantalla |
 |---|---|---|---|---|
-| 0 a 5 s | Cava zamorana HD-2D; la puerta azul gira sobre sus bisagras dejando pasar luz real; sprite 2D detallado de micro:bit v2 en pared pasa a `X` roja | Jorgito junto a la puerta da un salto hacia atrás con `!` | `sfx-alert` + música suave + voz Jorgito | `TEMP > 12 °C` · `ALERTA LOCAL` |
-| 5 a 12 s | Transición rápida con resumen de UT1 (tabla en papel) | Paquito entra en escena negando suavemente con la cabeza | Voz Paquito | `ANTES: diagnóstico en papel` |
-| 12 a 20 s | Pequeña tarjeta de `main.ts` y `carcasa-base.stl` + `carcasa-tapa.stl` en PLA | Paquito inclina la chistera y despliega la pizarra con arco limpio y chispas | `sfx-hat-pop` + voz Paquito | `UT2: Edge Computing con BBC micro:bit v2` |
-| 20 a 30 s | Pizarra con **micro:bit v2 3D pixel art girando 360°** (frente LEDs y dorso con nRF52833, altavoz piezo y JST) + paso 1 en tiza | Jorgito izquierda; Paquito derecha señalando con puntero | `sfx-chalk` + voz Paquito | `115200 baudios · melodía x2 al inicio · ciclo 2000 ms` |
-| 30 a 41 s | Pizarra muestra tabla de 3 sensores mientras la matriz 5x5 3D recorre `Ghost` -> `Tortoise` -> `Sad` | Paquito apunta al centro de la matriz | `sfx-chalk` + voz Paquito | `Temp > 12: Ghost` · `Luz > 50 (prov.): Tortoise` · `Z ±1500 mg: Sad` |
-| 41 a 49 s | Matriz 3D fija `No` (`X`), anillo dorado `0` (`P0`) se ilumina en rojo y cable USB emite trama JSON | Jorgito pregunta curioso; Paquito señala el anillo `P0` y el USB | `sfx-chalk` + voces Jorgito y Paquito | `estado=1 · P0=1 · {"temp":10,"lux":20,"acc":350,"alert":0}` |
-| 49 a 56 s | Diagrama local sin nube (`Sensor -> micro:bit -> P0`) con icono de Wi-Fi tachado | Paquito explica con tono cercano | Voz Paquito | `Respuesta inmediata sin Internet` |
-| 56 a 62 s | Cierre sobre cava cálida con enlaces a `main.ts`, STL y documentación UT2 | Ambos personajes despiden | Música sube suave | `.../docs/ut2-thd-microbit` · `Pareja 04` |
+| 0 a 8,1 s | Cava con la puerta azul cerrada y HUD `11,6 °C` | Jorgito avanza hacia la puerta, la empuja (1,3-2,6 s) y la hoja se abre entre 1,73 y 3,07 s; a los 5,1 s salta la alerta con salto, `!` y `X` roja en la micro:bit | Voz Jorgito + `sfx-alert` | `UT2 · micro:bit v2` · `ALERTA > 12 °C` · `13,2 °C` |
+| 8,6 a 15 s | Cava con la puerta abierta, pasillo iluminado y tarjeta `Qué añadimos en UT2` | Paquito entra desde la derecha | Voz Paquito | Subtítulo literal de la voz |
+| 15 a 35,3 s | Chistera a los 15,0 s y pizarra a los 15,8 s con micro:bit v2 3D girando 360° y `06-ciclo-programa.svg`; los elementos de la cava se desvanecen en 16 fotogramas | Paquito explica USB 115200, melodía x2 y ciclo de 2000 ms | `sfx-hat-pop` + `sfx-chalk` + voz Paquito | `USB 115200 · Melodía x2 · Ciclo 2000 ms` |
+| 35,3 a 48,6 s | Pizarra `LÓGICA REAL DE main.ts`: la matriz 3D muestra `Ghost` (35,3 s), `Tortoise` (39,8 s), `Sad` (44,4 s) y `No` con P0 activo (48,6 s) | Paquito señala la matriz; Jorgito observa | Voz Paquito + `sfx-chalk` | `> 12 °C → Ghost` · `Luz > 50 (prov.) → Tortoise` · `Z ±1500 mg → Sad` · `estado = 1 → P0 = 1 + No` |
+| 56,7 a 59,3 s | Cava atenuada por la pizarra | Jorgito pregunta | Voz Jorgito | `¿Y manda un mensaje al ordenador?` |
+| 59,3 a 69,5 s | Pizarra `ARQUITECTURA EDGE + JSON` con `05-arquitectura-detallada-ut2.svg` y trama JSON | Paquito explica el envío cada 2 s sin Internet | Voz Paquito + `sfx-chalk` | `{"temp":10,"lux":20,"acc":350,"alert":0}` |
+| 69,5 a 76,8 s | Cierre sobre cava cálida con créditos y URL | Ambos personajes a los lados | Música sube suave | `.../docs/ut2-thd-microbit` · `Pareja 04` |

@@ -10,6 +10,7 @@ export interface DialogueBarProps {
 
 export function DialogueBar({ speaker, text, blinkOn, titleFont, bodyFont }: DialogueBarProps) {
   const speakerBg = speaker === 'JORGITO' ? '#9e4c1e' : '#355c46'
+  const fontSize = text.length > 140 ? 32 : text.length > 110 ? 35 : text.length > 90 ? 38 : 40
   return (
     <div
       style={{
@@ -45,9 +46,11 @@ export function DialogueBar({ speaker, text, blinkOn, titleFont, bodyFont }: Dia
       </div>
       <div
         style={{
+          flex: 1,
+          minWidth: 0,
           fontFamily: bodyFont,
           fontWeight: 700,
-          fontSize: 40,
+          fontSize,
           lineHeight: 1.22,
           color: '#211612',
         }}

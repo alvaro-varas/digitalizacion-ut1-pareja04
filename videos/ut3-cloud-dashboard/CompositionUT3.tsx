@@ -11,6 +11,7 @@ import {
   ShutterIntro,
 } from '../src/components/StageChrome'
 import { WallMicrobit2D } from '../src/components/WallMicrobit2D'
+import { getSubtitle } from '../src/subtitles'
 import { UNIT_TIMINGS } from '../src/timings'
 
 const { fontFamily: bodyFont } = loadChakra('normal', { weights: ['600', '700'], subsets: ['latin'] })
@@ -23,9 +24,9 @@ const [, TURN_2] = T.turns
 const HAT_POP_FRAME = 490
 const BOARD_OPEN_FRAME = 514
 const SCENE_VALIDATE_CHART_FRAME = 1010 // validarTrama + live dual-axis Chart.js preview
-const SCENE_CLOUD_RLS_FRAME = 1390 // 08-flujo-telemetria-ut3.svg + supabase.sql RLS
-const SCENE_COSTS_FRAME = 1750 // 3-year CapEx/OpEx comparison + RGPD eu-west-1
-const OUTRO_FRAME = 1975
+const SCENE_CLOUD_RLS_FRAME = 1448 // "Después envía cada registro por HTTPS..." + 08-flujo-telemetria-ut3.svg
+const SCENE_COSTS_FRAME = 1822 // "Así pasamos de ~1500 EUR..." + 3-year CapEx/OpEx comparison
+const OUTRO_FRAME = 2010 // "Pruébalo en el Monitor UT3."
 
 export function CompositionUT3() {
   const frame = useCurrentFrame()
@@ -36,13 +37,13 @@ export function CompositionUT3() {
   const isOutro = frame >= OUTRO_FRAME
 
   const jorgitoLeft = isBoardOpen || isOutro ? 16 : 330
-  const jorgitoTop = isBoardOpen || isOutro ? 584 : 538
-  const jorgitoSize = isBoardOpen || isOutro ? 244 : 292
+  const jorgitoTop = isBoardOpen || isOutro ? 620 : 518
+  const jorgitoSize = isBoardOpen || isOutro ? 208 : 312
 
   const paquitoEnter = Math.min(1, Math.max(0, (frame - (TURN_2.startFrame - 12)) / 24))
-  const paquitoLeft = isBoardOpen || isOutro ? 1626 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
-  const paquitoTop = isBoardOpen || isOutro ? 546 : 494
-  const paquitoSize = isBoardOpen || isOutro ? 274 : 332
+  const paquitoLeft = isBoardOpen || isOutro ? 1648 : Math.round(interpolate(paquitoEnter, [0, 1], [1980, 1290]))
+  const paquitoTop = isBoardOpen || isOutro ? 588 : 478
+  const paquitoSize = isBoardOpen || isOutro ? 232 : 348
   const showMagicHat = frame >= TURN_2.startFrame && frame < BOARD_OPEN_FRAME
 
   const packetProgress = (frame % 75) / 75
@@ -51,21 +52,8 @@ export function CompositionUT3() {
     Math.min(18, Math.floor((frame - SCENE_VALIDATE_CHART_FRAME) / 14) + 4),
   )
 
-  let speaker: 'JORGITO' | 'PAQUITO' = 'JORGITO'
-  let subtitle = 'La micro:bit manda líneas JSON por USB, pero ¿quién guarda todo si nadie mira la pantalla?'
-  if (frame >= TURN_2.startFrame && frame < SCENE_VALIDATE_CHART_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'UT3 conecta 4 capas (Mist, Edge, Fog, Cloud) con Web Serial a 115200 baudios o simulación.'
-  } else if (frame >= SCENE_VALIDATE_CHART_FRAME && frame < SCENE_CLOUD_RLS_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'validarTrama descarta líneas malformadas; Chart.js local grafica hasta 30 puntos en doble eje.'
-  } else if (frame >= SCENE_CLOUD_RLS_FRAME && frame < SCENE_COSTS_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = 'Envía por HTTPS a public.telemetria en Supabase (eu-west-1) con RLS: anon solo INSERT/SELECT.'
-  } else if (frame >= SCENE_COSTS_FRAME) {
-    speaker = 'PAQUITO'
-    subtitle = '0 EUR piloto gratis (500 MB) frente a ~1500 EUR+ on-premise. Pruébalo en Monitor UT3.'
-  }
+  // Verbatim subtitles from the recorded voice script, synced to real pauses
+  const { speaker, text: subtitle } = getSubtitle('UT3', frame)
 
   const speaking = T.turns.some((t) => frame >= t.startFrame && frame <= t.endFrame)
   const bgmVolume = speaking ? 0.26 : 0.44

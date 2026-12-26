@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, BookOpen, ExternalLink, FileCode2 } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, BookOpen, Clapperboard, ExternalLink, FileCode2, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useContent } from '../../contexts/useContent'
 import { publicUrl } from '../../services/contentRepository'
@@ -8,6 +8,12 @@ import { Reveal, StaggerGroup, StaggerItem } from '../motion'
 const makeCodeEditorUrl = 'https://makecode.microbit.org/'
 const repositoryUrl = 'https://github.com/alvaro-varas/digitalizacion-ut1-pareja04'
 const presentationUrl = 'https://canva.link/8lub0fvlmt75bd2'
+
+const VIDEO_PREVIEWS = [
+  { unitId: 'ut1-it-ot', badge: 'UT1 · 58 s', title: 'Análisis IT / OT', poster: 'videos/ut1-it-ot-poster.webp' },
+  { unitId: 'ut2-thd-microbit', badge: 'UT2 · 1:17', title: 'micro:bit v2 Edge', poster: 'videos/ut2-thd-microbit-poster.webp' },
+  { unitId: 'ut3-cloud-dashboard', badge: 'UT3 · 1:12', title: 'Cloud & Dashboard', poster: 'videos/ut3-cloud-dashboard-poster.webp' },
+] as const
 
 function ResourceLink({ resource }: { resource: DownloadResource }) {
   return (
@@ -31,6 +37,12 @@ export default function HomePage() {
     <div className="page-content home-page">
       <section className="hero-section" aria-labelledby="home-title">
         <StaggerGroup className="hero-copy" immediate stagger={0.07}>
+          <StaggerItem distance={10}>
+            <p className="hero-eyebrow">
+              <span className="hero-eyebrow__dot" aria-hidden="true" />
+              <span>Cámara OT · 12 °C · Luz 50 · ±1500 mg</span>
+            </p>
+          </StaggerItem>
           <StaggerItem distance={14}>
             <h1 id="home-title">Digitalización de una quesería artesanal</h1>
           </StaggerItem>
@@ -46,6 +58,10 @@ export default function HomePage() {
               </Link>
               <Link className="quiet-link" to="/monitor">Monitor UT3</Link>
               <Link className="quiet-link" to="/lab">Ver carcasas 3D</Link>
+              <Link className="quiet-link" to="/videos">
+                <Clapperboard size={16} aria-hidden="true" />
+                <span>Ver vídeos pixel art</span>
+              </Link>
             </div>
           </StaggerItem>
           <StaggerItem distance={10}>
@@ -193,9 +209,21 @@ export default function HomePage() {
                 <tr><th scope="col">Fase</th><th scope="col">Enfoque</th><th scope="col">Estado</th></tr>
               </thead>
               <tbody>
-                <tr><td>UT1</td><td>Análisis de la empresa, entorno OT y problema de conservación.</td><td>Documentada</td></tr>
-                <tr><td>UT2</td><td>Supervisión con micro:bit v2, alertas locales y comunicación serie.</td><td>Prototipo funcional</td></tr>
-                <tr><td>UT3</td><td>Recepción por Web Serial, validación, gráfica Chart.js y envío a Supabase.</td><td>Implementada</td></tr>
+                <tr>
+                  <td>UT1</td>
+                  <td>Análisis de la empresa, entorno OT y problema de conservación.</td>
+                  <td><span className="phase-pill">Documentada</span></td>
+                </tr>
+                <tr>
+                  <td>UT2</td>
+                  <td>Supervisión con micro:bit v2, alertas locales y comunicación serie.</td>
+                  <td><span className="phase-pill phase-pill--active">Prototipo funcional</span></td>
+                </tr>
+                <tr>
+                  <td>UT3</td>
+                  <td>Recepción por Web Serial, validación, gráfica Chart.js y envío a Supabase.</td>
+                  <td><span className="phase-pill phase-pill--done">Implementada</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -231,6 +259,46 @@ export default function HomePage() {
             ))}
           </StaggerGroup>
         </nav>
+
+        <div className="videos-preview-strip" aria-label="Resúmenes en vídeo pixel art">
+          <div className="videos-preview-strip__header">
+            <div>
+              <strong>Resúmenes animados en pixel art</strong>
+              <span>Paquito y Jorgito explican UT1, UT2 y UT3 paso a paso.</span>
+            </div>
+            <Link className="text-link" to="/videos">
+              Abrir galería de vídeos
+            </Link>
+          </div>
+          <StaggerGroup className="videos-preview-grid" stagger={0.06}>
+            {VIDEO_PREVIEWS.map((item) => (
+              <StaggerItem key={item.unitId} distance={12}>
+                <Link
+                  className="videos-preview-card"
+                  to="/videos"
+                  aria-label={`Ver vídeo animado ${item.badge}: ${item.title}`}
+                >
+                  <div className="videos-preview-card__thumb">
+                    <img
+                      src={publicUrl(item.poster)}
+                      width="1920"
+                      height="1080"
+                      loading="lazy"
+                      alt={`Miniatura de ${item.title}`}
+                    />
+                    <span className="videos-preview-card__play" aria-hidden="true">
+                      <Play size={16} />
+                    </span>
+                  </div>
+                  <div className="videos-preview-card__meta">
+                    <span className="videos-preview-card__badge">{item.badge}</span>
+                    <strong>{item.title}</strong>
+                  </div>
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
       </section>
 
       <section className="content-section setup-band" aria-labelledby="setup-heading">

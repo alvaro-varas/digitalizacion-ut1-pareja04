@@ -47,10 +47,10 @@ export function ChisteraBoard({
   const arcX = hatOriginX - popT * 360
   const arcY = hatOriginY - Math.sin(popT * Math.PI) * 240 - popT * 120
 
-  const boardW = 1408
-  const boardH = 740
-  const targetLeft = 256
-  const targetTop = 38
+  const boardW = 1448
+  const boardH = 752
+  const targetLeft = 236
+  const targetTop = 30
   const startCenterX = hatOriginX - 360
   const startCenterY = hatOriginY - 120
   const boardCenterX = targetLeft + boardW / 2
@@ -160,7 +160,7 @@ export function ChisteraBoard({
             transformOrigin: 'center center',
             backgroundColor: '#1f2d26',
             border: '20px solid #6e3d1e',
-            boxShadow: 'inset 0 0 0 6px #3f2210, 0 18px 0 rgba(16,10,7,0.82)',
+            boxShadow: 'inset 0 0 0 6px #3f2210, inset 0 2px 0 rgba(255,248,220,0.18), 0 18px 0 rgba(16,10,7,0.82)',
             borderRadius: 12,
             display: 'flex',
             flexDirection: 'column',

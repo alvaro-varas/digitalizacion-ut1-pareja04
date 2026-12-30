@@ -6,8 +6,10 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit",
     "sync:diagrams": "node scripts/sync-diagrams.mjs",
     "clean:sprites": "node scripts/pixel-clean.mjs",
+    "build:sheets": "node scripts/build-character-sheets.mjs",
     "prep:audio": "node scripts/prepare-audio.mjs",
     "synth:pilot": "node scripts/synth-chiptune.mjs --duration 19 --alert 4.42",
     "render:pilot": "remotion render src/index.ts PilotUT1 .local/piloto-v3.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",

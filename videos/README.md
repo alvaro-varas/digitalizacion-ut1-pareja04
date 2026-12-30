@@ -46,7 +46,7 @@ La puerta de la cava usa 17 fotogramas generados por `scripts/door-frames.mjs`; 
 
 ## Salidas y comprobación
 
-`web/public/videos/` contiene `<ut>.mp4` (1920x1080, H.264, 30 fps), `<ut>-poster.webp` y `<ut>.vtt`. Duraciones: UT1 57,5 s, UT2 76,8 s y UT3 72 s.
+`web/public/videos/` contiene `<ut>.mp4` (1920x1080, H.264, 30 fps), `<ut>-poster.webp` y `<ut>.vtt`. Duraciones: UT1 58,5 s, UT2 76,8 s y UT3 72 s.
 
 ```sh
 npm run typecheck

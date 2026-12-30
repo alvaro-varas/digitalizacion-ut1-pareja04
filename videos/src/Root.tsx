@@ -5,7 +5,8 @@ import { PosterUT1 } from './PosterUT1'
 import { PosterUT2 } from './PosterUT2'
 import { PosterUT3 } from './PosterUT3'
 import { UNIT_TIMINGS } from './timings'
-import { CompositionUT1 } from '../ut1-it-ot/CompositionUT1'
+import { CompositionUT1Lab } from './lab/ut1/CompositionUT1Lab'
+import { UT1_LAB_TIMINGS } from './lab/ut1/timingsLab'
 import { CompositionUT2 } from '../ut2-thd-microbit/CompositionUT2'
 import { CompositionUT3 } from '../ut3-cloud-dashboard/CompositionUT3'
 
@@ -22,8 +23,8 @@ export function RemotionRoot() {
       />
       <Composition
         id="UT1"
-        component={CompositionUT1}
-        durationInFrames={UNIT_TIMINGS.UT1.totalFrames}
+        component={CompositionUT1Lab}
+        durationInFrames={UT1_LAB_TIMINGS.totalFrames}
         fps={FPS}
         width={OUTPUT_W}
         height={OUTPUT_H}

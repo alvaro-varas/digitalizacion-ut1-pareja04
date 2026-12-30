@@ -3,7 +3,7 @@ import { loadFont as loadChakra } from '@remotion/google-fonts/ChakraPetch'
 import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono'
 import { loadFont as loadPressStart } from '@remotion/google-fonts/PressStart2P'
 import { CellarDoor } from '../src/components/CellarDoor'
-import { ChisteraBoard } from '../src/components/ChisteraBoard'
+import { ChisteraBoardLab } from '../src/lab/components/ChisteraBoardLab'
 import { DiagramCard, ReadmeExcerptCard, type DiagramFocusStep } from '../src/components/RepoEvidence'
 import {
   CellarBackdrop,
@@ -14,6 +14,7 @@ import {
 import {
   JorgitoActor,
   PaquitoActor,
+  getPaquitoWandTip,
   samplePointer,
   sampleWaypoints,
   type PointerCue,
@@ -40,23 +41,24 @@ const OUTRO_FRAME = 2010 // "Pruébalo en el Monitor UT3."
 const JORGITO_WAYPOINTS: Waypoint[] = [
   { frame: 0, x: 330, y: 518, size: 312 },
   { frame: 494, x: 330, y: 518, size: 312 },
-  { frame: 526, x: 12, y: 624, size: 204 },
-  { frame: 1995, x: 12, y: 624, size: 204 },
-  { frame: 2028, x: 36, y: 616, size: 214 },
+  { frame: 526, x: 16, y: 620, size: 208 },
+  { frame: 1995, x: 16, y: 620, size: 208 },
+  { frame: 2028, x: 36, y: 616, size: 208 },
 ]
 
 const PAQUITO_WAYPOINTS: Waypoint[] = [
-  { frame: TURN_2.startFrame - 14, x: 1980, y: 478, size: 348 },
+  { frame: TURN_2.startFrame - 120, x: 1980, y: 478, size: 348, flipX: false },
+  { frame: TURN_2.startFrame - 14, x: 1290, y: 478, size: 348, flipX: false },
   { frame: TURN_2.startFrame + 16, x: 1290, y: 478, size: 348 },
   { frame: 430, x: 1180, y: 486, size: 348 },
   { frame: 482, x: 1290, y: 478, size: 348 },
-  { frame: 530, x: 1692, y: 546, size: 216 },
-  { frame: 790, x: 1698, y: 594, size: 216 },
-  { frame: 1010, x: 1690, y: 526, size: 216 },
-  { frame: 1220, x: 1696, y: 586, size: 216 },
-  { frame: 1448, x: 1690, y: 536, size: 216 },
-  { frame: 1822, x: 1694, y: 586, size: 216 },
-  { frame: 2010, x: 1684, y: 576, size: 220 },
+  { frame: 530, x: 1684, y: 540, size: 232 },
+  { frame: 790, x: 1686, y: 588, size: 232 },
+  { frame: 1010, x: 1684, y: 524, size: 232 },
+  { frame: 1220, x: 1686, y: 580, size: 232 },
+  { frame: 1448, x: 1684, y: 532, size: 232 },
+  { frame: 1822, x: 1686, y: 580, size: 232 },
+  { frame: 2010, x: 1676, y: 568, size: 232 },
 ]
 
 const PAQUITO_POINTERS: PointerCue[] = [
@@ -108,7 +110,19 @@ export function CompositionUT3() {
 
   const jorgito = sampleWaypoints(frame, JORGITO_WAYPOINTS)
   const paquito = sampleWaypoints(frame, PAQUITO_WAYPOINTS)
-  const pointer = samplePointer(frame, PAQUITO_POINTERS)
+  const activePointerCue =
+    PAQUITO_POINTERS.find((c) => frame >= c.startFrame && frame <= c.endFrame) ?? null
+  const wandTip = getPaquitoWandTip({
+    x: paquito.x,
+    y: paquito.y,
+    size: paquito.size,
+    flipX: paquito.flipX,
+    pointTarget:
+      !paquito.isWalking && activePointerCue
+        ? { x: activePointerCue.x, y: activePointerCue.y }
+        : null,
+  })
+  const pointer = samplePointer(frame, PAQUITO_POINTERS, wandTip)
   const showMagicHat = frame >= HAT_POP_FRAME - 38 && frame < BOARD_OPEN_FRAME
 
   const packetProgress = (frame % 75) / 75
@@ -218,13 +232,13 @@ export function CompositionUT3() {
       )}
 
       {!isOutro && (
-        <ChisteraBoard
+        <ChisteraBoardLab
           frame={frame}
           fps={fps}
           hatPopFrame={HAT_POP_FRAME}
           boardOpenFrame={BOARD_OPEN_FRAME}
-          hatOriginX={paquito.x + 88}
-          hatOriginY={paquito.y + 168}
+          hatOriginX={paquito.x + 36}
+          hatOriginY={paquito.y + 174}
           title={boardTitle}
           badgeText={boardBadge}
         >
@@ -462,7 +476,7 @@ export function CompositionUT3() {
               />
             </div>
           )}
-        </ChisteraBoard>
+        </ChisteraBoardLab>
       )}
 
       {isOutro && (
@@ -490,6 +504,7 @@ export function CompositionUT3() {
         size={jorgito.size}
         isWalking={jorgito.isWalking}
         isSpeaking={speakingTurn?.speaker === 'JORGITO'}
+        isHappy={isOutro}
         titleFont={titleFont}
         bubble={
           !isBoardOpen && !isOutro
@@ -503,15 +518,19 @@ export function CompositionUT3() {
         }
       />
 
-      {frame >= TURN_2.startFrame - 14 && (
+      {frame >= PAQUITO_WAYPOINTS[0].frame && (
         <PaquitoActor
           frame={frame}
+          fps={fps}
           x={paquito.x}
           y={paquito.y}
           size={paquito.size}
+          flipX={paquito.flipX}
           isWalking={paquito.isWalking}
           isSpeaking={speakingTurn?.speaker === 'PAQUITO'}
           hasMagicHat={showMagicHat}
+          isThinking={!paquito.isWalking && !pointer && speakingTurn?.speaker === 'JORGITO'}
+          isWaving={isOutro && speakingTurn?.speaker !== 'PAQUITO'}
           pointer={pointer}
           fontFamily={bodyFont}
         />

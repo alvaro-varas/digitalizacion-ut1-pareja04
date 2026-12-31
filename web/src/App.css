@@ -2704,6 +2704,31 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
   }
 }
 
+.guide-mouse__mascot {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+}
+
+.guide-mouse__mascot-layer {
+  display: contents;
+}
+
+.guide-mouse__mascot img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+:root[data-theme='dracula'] .guide-mouse__mascot-layer--light,
+:root:not([data-theme='dracula']) .guide-mouse__mascot-layer--dark {
+  display: none;
+}
+
 .guide-svg__ear,
 .guide-svg__head {
   fill: var(--color-ink-2);

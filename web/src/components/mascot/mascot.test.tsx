@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -45,6 +45,41 @@ describe('GuideMouse and CatChaser', () => {
     // Close guide
     await user.click(screen.getByRole('button', { name: 'Cerrar guía' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('renders theme-aware mascot pictures with static reduced-motion sources', () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <GuideMouse />
+      </MemoryRouter>,
+    )
+
+    const light = container.querySelector('.guide-mouse__mascot-layer--light')
+    const dark = container.querySelector('.guide-mouse__mascot-layer--dark')
+
+    const lightSource = light?.querySelector('source')
+    expect(lightSource?.getAttribute('media')).toBe('(prefers-reduced-motion: reduce)')
+    expect(lightSource?.getAttribute('srcset')).toContain('/mascot/mouse-guide.webp')
+    expect(light?.querySelector('img')?.getAttribute('src')).toContain('/mascot/mouse-guide-anim.webp')
+
+    const darkSource = dark?.querySelector('source')
+    expect(darkSource?.getAttribute('srcset')).toContain('/mascot/mouse-guide-dracula.webp')
+    expect(dark?.querySelector('img')?.getAttribute('src')).toContain('/mascot/mouse-guide-dracula-anim.webp')
+  })
+
+  it('falls back to the inline SVG when the mascot image fails to load', () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <GuideMouse />
+      </MemoryRouter>,
+    )
+
+    const image = container.querySelector('.guide-mouse__mascot img')
+    expect(image).not.toBeNull()
+    fireEvent.error(image as Element)
+
+    expect(container.querySelector('.guide-mouse__mascot')).not.toBeInTheDocument()
+    expect(container.querySelector('.guide-mouse__fab svg')).not.toBeNull()
   })
 
   it('respects stored cat-enabled preference across remounts', () => {

@@ -1,10 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Compass, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { useTheme } from '../../contexts/useTheme'
 import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion'
 import { CatChaser } from './CatChaser'
 
 const CAT_STORAGE_KEY = 'queseria-cat-enabled'
+const MASCOT_BASE = `${import.meta.env.BASE_URL}mascot/`
+const MASCOT_LAYERS = {
+  queseria: {
+    variant: 'light',
+    still: `${MASCOT_BASE}mouse-guide.webp`,
+    anim: `${MASCOT_BASE}mouse-guide-anim.webp`,
+  },
+  dracula: {
+    variant: 'dark',
+    still: `${MASCOT_BASE}mouse-guide-dracula.webp`,
+    anim: `${MASCOT_BASE}mouse-guide-dracula-anim.webp`,
+  },
+} as const
 
 interface RouteHint {
   label: string
@@ -79,11 +93,14 @@ function readInitialCatPreference(): boolean {
 
 export function GuideMouse() {
   const { pathname } = useLocation()
+  const { theme } = useTheme()
+  const mascot = MASCOT_LAYERS[theme]
   const reducedMotion = usePrefersReducedMotion()
   const panelId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [catEnabled, setCatEnabled] = useState(readInitialCatPreference)
+  const [mascotError, setMascotError] = useState(false)
 
   const hint = getRouteHint(pathname)
 
@@ -174,16 +191,35 @@ export function GuideMouse() {
           aria-label={open ? 'Ocultar ratón guía' : 'Abrir ratón guía de navegación'}
           onClick={() => setOpen((prev) => !prev)}
         >
-          <svg viewBox="0 0 40 34" width="32" height="27" aria-hidden="true">
-            <circle className="guide-svg__ear" cx="12" cy="10" r="6" />
-            <circle className="guide-svg__ear" cx="28" cy="10" r="6" />
-            <circle className="guide-svg__ear-inner" cx="12" cy="10" r="3" />
-            <circle className="guide-svg__ear-inner" cx="28" cy="10" r="3" />
-            <ellipse className="guide-svg__head" cx="20" cy="20" rx="12" ry="10" />
-            <circle className="guide-svg__eye" cx="15.5" cy="18.5" r="1.7" />
-            <circle className="guide-svg__eye" cx="24.5" cy="18.5" r="1.7" />
-            <circle className="guide-svg__nose" cx="20" cy="22.5" r="2" />
-          </svg>
+          {mascotError ? (
+            <svg viewBox="0 0 40 34" width="32" height="27" aria-hidden="true">
+              <circle className="guide-svg__ear" cx="12" cy="10" r="6" />
+              <circle className="guide-svg__ear" cx="28" cy="10" r="6" />
+              <circle className="guide-svg__ear-inner" cx="12" cy="10" r="3" />
+              <circle className="guide-svg__ear-inner" cx="28" cy="10" r="3" />
+              <ellipse className="guide-svg__head" cx="20" cy="20" rx="12" ry="10" />
+              <circle className="guide-svg__eye" cx="15.5" cy="18.5" r="1.7" />
+              <circle className="guide-svg__eye" cx="24.5" cy="18.5" r="1.7" />
+              <circle className="guide-svg__nose" cx="20" cy="22.5" r="2" />
+            </svg>
+          ) : (
+            <span className="guide-mouse__mascot" aria-hidden="true">
+              <picture
+                className={`guide-mouse__mascot-layer guide-mouse__mascot-layer--${mascot.variant}`}
+              >
+                <source media="(prefers-reduced-motion: reduce)" srcSet={mascot.still} />
+                <img
+                  src={mascot.anim}
+                  alt=""
+                  width={40}
+                  height={40}
+                  decoding="async"
+                  draggable={false}
+                  onError={() => setMascotError(true)}
+                />
+              </picture>
+            </span>
+          )}
         </button>
       </div>
     </>

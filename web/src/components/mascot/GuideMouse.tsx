@@ -1,23 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Compass, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { useTheme } from '../../contexts/useTheme'
 import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion'
 import { CatChaser } from './CatChaser'
 
 const CAT_STORAGE_KEY = 'queseria-cat-enabled'
 const MASCOT_BASE = `${import.meta.env.BASE_URL}mascot/`
-const MASCOT_LAYERS = [
-  {
+const MASCOT_LAYERS = {
+  queseria: {
     variant: 'light',
     still: `${MASCOT_BASE}mouse-guide.webp`,
     anim: `${MASCOT_BASE}mouse-guide-anim.webp`,
   },
-  {
+  dracula: {
     variant: 'dark',
     still: `${MASCOT_BASE}mouse-guide-dracula.webp`,
     anim: `${MASCOT_BASE}mouse-guide-dracula-anim.webp`,
   },
-] as const
+} as const
 
 interface RouteHint {
   label: string
@@ -92,6 +93,8 @@ function readInitialCatPreference(): boolean {
 
 export function GuideMouse() {
   const { pathname } = useLocation()
+  const { theme } = useTheme()
+  const mascot = MASCOT_LAYERS[theme]
   const reducedMotion = usePrefersReducedMotion()
   const panelId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -201,23 +204,20 @@ export function GuideMouse() {
             </svg>
           ) : (
             <span className="guide-mouse__mascot" aria-hidden="true">
-              {MASCOT_LAYERS.map((layer) => (
-                <picture
-                  key={layer.variant}
-                  className={`guide-mouse__mascot-layer guide-mouse__mascot-layer--${layer.variant}`}
-                >
-                  <source media="(prefers-reduced-motion: reduce)" srcSet={layer.still} />
-                  <img
-                    src={layer.anim}
-                    alt=""
-                    width={40}
-                    height={40}
-                    decoding="async"
-                    draggable={false}
-                    onError={() => setMascotError(true)}
-                  />
-                </picture>
-              ))}
+              <picture
+                className={`guide-mouse__mascot-layer guide-mouse__mascot-layer--${mascot.variant}`}
+              >
+                <source media="(prefers-reduced-motion: reduce)" srcSet={mascot.still} />
+                <img
+                  src={mascot.anim}
+                  alt=""
+                  width={40}
+                  height={40}
+                  decoding="async"
+                  draggable={false}
+                  onError={() => setMascotError(true)}
+                />
+              </picture>
             </span>
           )}
         </button>

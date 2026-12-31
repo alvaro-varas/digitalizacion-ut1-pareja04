@@ -2724,11 +2724,6 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
   user-select: none;
 }
 
-:root[data-theme='dracula'] .guide-mouse__mascot-layer--light,
-:root:not([data-theme='dracula']) .guide-mouse__mascot-layer--dark {
-  display: none;
-}
-
 .guide-svg__ear,
 .guide-svg__head {
   fill: var(--color-ink-2);

@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { Link, NavLink } from 'react-router-dom'
 import { useContent } from '../../contexts/useContent'
 import { useTheme } from '../../contexts/useTheme'
-import { GuideMouse } from '../mascot'
+import { GuideMouse, HeaderMouse } from '../mascot'
 import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion'
 
 function CheeseMark() {
@@ -82,6 +82,7 @@ export default function SiteShell({ children }: PropsWithChildren) {
           <Link className="wordmark" to="/" aria-label="Quesería Montes de Zamora, inicio">
             <CheeseMark />
             <span>Montes de Zamora</span>
+            <HeaderMouse />
           </Link>
           <nav className="site-nav" aria-label="Navegación principal">
             <NavLink to="/" end>Inicio</NavLink>

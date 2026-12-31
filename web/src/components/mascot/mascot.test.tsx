@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ThemeProvider } from '../../contexts/ThemeContext'
 import { GuideMouse } from './GuideMouse'
+import { HeaderMouse } from './HeaderMouse'
 
 function renderGuide(entry = '/') {
   return render(
@@ -98,5 +99,21 @@ describe('GuideMouse and CatChaser', () => {
     const { container } = renderGuide()
 
     expect(container.querySelector('.cat-chaser')).toBeInTheDocument()
+  })
+
+  it('renders the decorative header mouse next to the wordmark', () => {
+    const { container } = render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <GuideMouse />
+          <HeaderMouse />
+        </MemoryRouter>
+      </ThemeProvider>,
+    )
+
+    const mouse = container.querySelector('.wordmark__mouse')
+    expect(mouse).not.toBeNull()
+    expect(mouse?.tagName.toLowerCase()).toBe('svg')
+    expect(mouse).toHaveAttribute('aria-hidden', 'true')
   })
 })

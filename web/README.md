@@ -11,3 +11,5 @@ npm run preview
 ```
 
 La compilación usa la base de GitHub Pages `/digitalizacion-ut1-pareja04/` y produce `dist/`. El manifiesto y los archivos sincronizados en `public/content/` son generados y no se versionan.
+
+El ratón animado de la cabecera usa [botijo](https://zamarrowski.github.io/botijo/) (MIT).

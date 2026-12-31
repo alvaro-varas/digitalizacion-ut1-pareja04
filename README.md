@@ -104,3 +104,7 @@ Supabase.
 
 - Álvaro Varas
 - Camila Yomaira
+
+## Créditos
+
+- El ratón animado de la cabecera web está hecho con [botijo](https://zamarrowski.github.io/botijo/) de Sergio Zamarro, bajo licencia MIT.

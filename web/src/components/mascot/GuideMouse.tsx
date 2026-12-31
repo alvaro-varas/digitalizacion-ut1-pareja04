@@ -192,7 +192,7 @@ export function GuideMouse() {
           onClick={() => setOpen((prev) => !prev)}
         >
           {mascotError ? (
-            <svg viewBox="0 0 40 34" width="32" height="27" aria-hidden="true">
+            <svg viewBox="0 0 40 34" width="54" height="46" aria-hidden="true">
               <circle className="guide-svg__ear" cx="12" cy="10" r="6" />
               <circle className="guide-svg__ear" cx="28" cy="10" r="6" />
               <circle className="guide-svg__ear-inner" cx="12" cy="10" r="3" />
@@ -211,8 +211,8 @@ export function GuideMouse() {
                 <img
                   src={mascot.anim}
                   alt=""
-                  width={40}
-                  height={40}
+                  width={68}
+                  height={68}
                   decoding="async"
                   draggable={false}
                   onError={() => setMascotError(true)}
